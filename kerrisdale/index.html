@@ -256,6 +256,8 @@ const MONTHS_L = ["January","February","March","April","May","June","July","Augu
 function monthAt(start, i) { const [y, m] = start.split("-").map(Number); const t = (m - 1) + i; return { y: y + Math.floor(t / 12), m: t % 12 }; }
 const short = d => MONTHS[d.m] + " " + d.y;
 const long = d => MONTHS_L[d.m] + " " + d.y;
+// "Latest" only while the data really is the newest GVR release (last month, or the month before until the 15th)
+const isLatest = d => { const t = new Date(), want = t.getFullYear() * 12 + t.getMonth() - 1, have = d.y * 12 + d.m; return have >= want || (t.getDate() < 15 && have === want - 1); };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmtMoneyK = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2).replace(/0$/, "") + "M" : "$" + Math.round(v / 1e3) + "K";
 const fmtMoney = v => "$" + Math.round(v).toLocaleString("en-CA");
@@ -333,9 +335,11 @@ function start(J) {
   const C = J.charts, H = C.hpi;
   const last = c => monthAt(c.start, c.series[0].length - 1);
   const hpiLast = last(H), rollC = C.ratio || C.dom || C.pctorig;
+  const rollL = rollC ? last(rollC) : null;
+  const dataLbl = (isLatest(hpiLast) ? "Latest board data: " : "Board data through ") + long(hpiLast);
   document.getElementById("stamp").innerHTML = document.getElementById("stamp2").innerHTML =
-    `<span>Benchmark prices through ${long(hpiLast)}</span>` + (rollC ? `<span>Rolling measures through ${long(last(rollC))}</span>` : "") + `<span>Source: Greater Vancouver REALTORS®</span>`;
-  document.getElementById("src").textContent = `Benchmark prices through ${long(hpiLast)}` + (rollC ? `; rolling 12-month measures through ${long(last(rollC))}` : "") + `. The most recent month can be revised as late sales are reported.`;
+    `<span>${dataLbl}</span>` + (rollL && (rollL.y !== hpiLast.y || rollL.m !== hpiLast.m) ? `<span>Rolling measures through ${long(rollL)}</span>` : "") + `<span>Source: Greater Vancouver REALTORS®</span>`;
+  document.getElementById("src").textContent = `${dataLbl}` + (rollL && (rollL.y !== hpiLast.y || rollL.m !== hpiLast.m) ? `; rolling 12-month measures through ${long(rollL)}` : "") + `. Greater Vancouver REALTORS® publishes each month’s figures in the first few days of the following month, and this page updates automatically when they do. The most recent month can be revised as late sales are reported.`;
 
   const nut = [];
   H.cols.forEach((c, k) => {
