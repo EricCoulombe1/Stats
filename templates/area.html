@@ -199,7 +199,7 @@ function start(J) {
   const dataLbl = (isLatest(hpiLast) ? "Latest board data: " : "Board data through ") + long(hpiLast);
   document.getElementById("stamp").innerHTML = document.getElementById("stamp2").innerHTML =
     `<span>${dataLbl}</span>` + (rollL && (rollL.y !== hpiLast.y || rollL.m !== hpiLast.m) ? `<span>Rolling measures through ${long(rollL)}</span>` : "") + `<span>Source: Greater Vancouver REALTORS®</span>`;
-  document.getElementById("src").textContent = `${dataLbl}` + (rollL && (rollL.y !== hpiLast.y || rollL.m !== hpiLast.m) ? `; rolling 12-month measures through ${long(rollL)}` : "") + `. Greater Vancouver REALTORS® publishes each month’s figures in the first few days of the following month, and this page updates automatically when they do. The most recent month can be revised as late sales are reported.`;
+  document.getElementById("src").textContent = `${dataLbl}` + (rollL && (rollL.y !== hpiLast.y || rollL.m !== hpiLast.m) ? `; rolling 12-month measures through ${long(rollL)}` : "") + `. Greater Vancouver REALTORS® publishes each month’s figures in the first few days of the following month, and this page updates automatically when they do. The most recent month can be revised as late sales are reported. Neighbourhood benchmark prices rest on far fewer sales than Metro-wide figures, so they can swing noticeably from one month to the next. Read the trend over several months, not any single month.`;
 
   const nut = [];
   H.cols.forEach((c, k) => {
