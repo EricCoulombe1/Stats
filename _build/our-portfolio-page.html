@@ -1,4 +1,4 @@
-<!-- EC page block: Our Portfolio (our-portfolio.html) v1.0 2026-11-08 (IRR inputs confirmed by Eric). v1.0.1 2026-11-08: disclosure adds paid plan and referral fees. Figures from PM statements, tax notices, land title and mortgage statements.  v1.0.2 2026-12-08: Kitimat note explains why its 10-yr IRR barely moves with prices. -->
+<!-- EC page block: Our Portfolio (our-portfolio.html) v1.0 2026-11-08 (IRR inputs confirmed by Eric). v1.0.1 2026-11-08: disclosure adds paid plan and referral fees. Figures from PM statements, tax notices, land title and mortgage statements.  v1.0.2 2026-12-08: Kitimat note explains why its 10-yr IRR barely moves with prices.  v1.1 2026-12-08: two Fort St. John houses (8419 and 8420) replace Kitimat + 8419; normal-year columns; returns at a 5% planning rate; no combined row or "if sold today" column; Kitimat kept as a refinance story card. Model: pf/fsj_model.py. -->
 <link rel="stylesheet" href="https://stats.ericcoulombe.com/assets/fonts/ev-fonts.css">
 <style>
 #ec-pf{--red:#B7202E;--ink:#1F2124;--char:#262626;--body:#45484D;--muted:#5E6166;--line:#E2E2DF;--off:#F4F4F2;color:var(--body);font-family:'Engel Voelkers Text','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6}
@@ -123,103 +123,100 @@
 <div class="w">
   <div class="hero">
     <div>
-      <p class="crumb">Investing › <b>Our portfolio</b> · November 2026 · 6-minute read · New to this? <a href="investing.html">Start here</a></p>
+      <p class="crumb">Investing › <b>Our portfolio</b> · Figures to December 2026 · 6-minute read · New to this? <a href="investing.html">Start here</a></p>
       <p class="kick">Our own rentals</p>
       <h1>Our portfolio, by the numbers</h1>
-      <p class="lede">My wife and I own rental properties in the same northern BC towns I recommend to clients. Here are two of them with the real figures: rent, costs, mortgage, cash flow and the yearly return on our own cash, including the months that didn't go to plan.</p>
+      <p class="lede">My wife and I own rental properties in the same northern BC towns I recommend to clients. Here are two of our Fort St. John houses side by side, the kind most of my clients buy, with the real figures: rent, every cost, the mortgage, cash flow and the yearly return on our own cash. One is having an ordinary year with a rough patch; the other is newer to us and has been full since day one.</p>
       <div class="plain">
         <strong>In plain English</strong>
-        <p>Both properties pay us every month after every cost and the mortgage. Neither is counting on prices rising. Both are doing the job they were bought for: steady, positive cash flow that doesn't depend on prices rising.</p>
+        <p>Both houses pay us every month after every cost and a mortgage at 5%. In a normal year each clears roughly C$800 to C$900 a month. Rising prices would add to that, and I expect some, but neither house needs them to work.</p>
       </div>
     </div>
     <div class="tiles" role="list" aria-label="Monthly cash flow after all costs and the mortgage">
-      <div class="tile" role="listitem"><span>Kitimat townhouse</span><b>+C$887</b><small>a month after all costs and the mortgage, 2026</small></div>
-      <div class="tile ink" role="listitem"><span>Fort St. John house with suite</span><b>+C$690</b><small>a month on average in 2026, after a vacant month and two re-rentals</small></div>
+      <div class="tile" role="listitem"><span>8419 81 Street</span><b>+C$887</b><small>a month in a normal year; +C$443 over the last 12 months, after a vacant month and two re-rentals</small></div>
+      <div class="tile ink" role="listitem"><span>8420 81 Street</span><b>+C$797</b><small>a month in a normal year; +C$1,145 a month since we bought it in June, fully rented</small></div>
     </div>
   </div>
 </div>
 
-<!-- KITIMAT -->
-<section class="sec off" id="pf-kitimat">
+<!-- 8419 -->
+<section class="sec off" id="pf-8419">
   <div class="w">
-    <p class="kick">Property 1 · Kitimat</p>
-    <h2>104-110 Baxter Avenue, Kitimat</h2>
-    <dl class="facts">
-      <div><dt>Type</dt><dd>Strata townhouse<small>2 bedrooms, about 1,050 sq ft</small></dd></div>
-      <div><dt>Built</dt><dd>2014</dd></div>
-      <div><dt>Bought</dt><dd>June 2020<small>C$294,000</small></dd></div>
-      <div><dt>Equity today</dt><dd>About C$82,000<small>at the refinance appraisal, after selling costs</small></dd></div>
-      <div><dt>Refinanced</dt><dd>At a C$350,000 appraisal<small>after values rose post-COVID</small></dd></div>
-      <div><dt>Equity taken out</dt><dd>About C$50,000<small>put toward our next purchase</small></dd></div>
-      <div><dt>Mortgage today</dt><dd>C$256,700<small>September 2026 balance</small></dd></div>
-      <div><dt>Rent</dt><dd>C$2,981 a month<small>collected every month in 2026</small></dd></div>
-    </dl>
-    <div class="two">
-      <div class="tw" style="margin-top:0">
-        <table class="cf" style="min-width:0">
-          <thead><tr><th>A typical month, 2026</th><th>C$</th></tr></thead>
-          <tbody>
-            <tr><td>Rent</td><td>2,981</td></tr>
-            <tr><td>Property management</td><td>−313</td></tr>
-            <tr><td>Strata fees (about)</td><td>−220</td></tr>
-            <tr><td>Property tax</td><td>−196</td></tr>
-            <tr><td>Insurance (about)</td><td>−75</td></tr>
-            <tr><td>Repairs (last full year's actual)</td><td>−45</td></tr>
-            <tr class="sub"><td>Net operating income</td><td>2,132</td></tr>
-            <tr><td>Mortgage payment</td><td>−1,245</td></tr>
-            <tr class="tot"><td>Cash flow to us</td><td>+887</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="story">
-        <p>A small, simple complex in a quiet part of town backing onto Crown land: no elevators, parkade or shared boiler to go wrong. Kitimat's rents are driven by the aluminum smelter and the LNG Canada build.</p>
-        <p>This is the wheel in practice. After a post-COVID jump in values we refinanced and put about C$50,000 of equity to work on our next purchase. The bigger mortgage didn't break it: it still pays us close to C$900 a month.</p>
-        <p>We hold this one for income, and the income has held.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FORT ST JOHN -->
-<section class="sec" id="pf-fsj">
-  <div class="w">
-    <p class="kick">Property 2 · Fort St. John</p>
+    <p class="kick">Property 1 · Fort St. John</p>
     <h2>8419 81 Street, Fort St. John</h2>
     <dl class="facts">
       <div><dt>Type</dt><dd>House with a suite<small>3-bedroom main home over a 2-bedroom suite, double garage</small></dd></div>
       <div><dt>Built</dt><dd>Nearly new<small>when we bought it</small></dd></div>
       <div><dt>Bought</dt><dd>January 2024<small>C$640,000</small></dd></div>
-      <div><dt>Value used here</dt><dd>C$640,000<small>what we paid; no growth assumed</small></dd></div>
-      <div><dt>Cash in</dt><dd>About C$139,500<small>20% down plus transfer tax and legal</small></dd></div>
-      <div><dt>Mortgage</dt><dd>C$512,000, 30 years<small>at 3.99% (shown simplified, see note)</small></dd></div>
-      <div><dt>Rent</dt><dd>C$6,000 a month<small>both units, since May 2026</small></dd></div>
-      <div><dt>Managed by</dt><dd>A local property manager<small>furnished where it pays</small></dd></div>
+      <div><dt>Value used here</dt><dd>C$640,000<small>what we paid</small></dd></div>
+      <div><dt>Cash in</dt><dd>About C$150,300<small>20% down, transfer tax, legal and set-up</small></dd></div>
+      <div><dt>Mortgage</dt><dd>C$512,000, 30 years<small>shown at 5% (see note)</small></dd></div>
+      <div><dt>Rent</dt><dd>C$6,000 a month<small>both units, furnished, since May 2026</small></dd></div>
+      <div><dt>Managed by</dt><dd>A local property manager<small>10% of rent collected</small></dd></div>
     </dl>
     <div class="two">
       <div class="tw" style="margin-top:0">
         <table class="cf" style="min-width:0">
-          <thead><tr><th>Average month, Jan 1 to Oct 22, 2026</th><th>C$</th></tr></thead>
+          <thead><tr><th>C$ a month</th><th style="text-align:right">Last 12 months</th><th>Normal year</th></tr></thead>
           <tbody>
-            <tr><td>Rent and utility recoveries collected</td><td>5,452</td></tr>
-            <tr><td>Property management</td><td>−545</td></tr>
-            <tr><td>Utilities and internet</td><td>−421</td></tr>
-            <tr><td>Re-renting fees (two placements)</td><td>−309</td></tr>
-            <tr><td>Cleaning, repairs and supplies</td><td>−308</td></tr>
-            <tr><td>Bank fees, GST and deposit interest</td><td>−79</td></tr>
-            <tr><td>Property tax</td><td>−467</td></tr>
-            <tr><td>Insurance</td><td>−199</td></tr>
-            <tr class="sub"><td>Net operating income</td><td>3,124</td></tr>
-            <tr><td>Mortgage payment</td><td>−2,432</td></tr>
-            <tr class="tot"><td>Cash flow to us</td><td>+692</td></tr>
+            <tr><td>Rent and utility recoveries collected</td><td style="text-align:right">5,408</td><td>5,760</td></tr>
+            <tr><td>Property management (10%)</td><td style="text-align:right">−543</td><td>−576</td></tr>
+            <tr><td>Utilities, internet, cleaning, repairs, supplies</td><td style="text-align:right">−774</td><td>−774</td></tr>
+            <tr><td>Re-renting fees</td><td style="text-align:right">−250</td><td>−125</td></tr>
+            <tr><td>Property tax</td><td style="text-align:right">−467</td><td>−467</td></tr>
+            <tr><td>Insurance</td><td style="text-align:right">−199</td><td>−199</td></tr>
+            <tr class="sub"><td>Net operating income</td><td style="text-align:right">3,175</td><td>3,619</td></tr>
+            <tr><td>Mortgage payment at 5%</td><td style="text-align:right">−2,732</td><td>−2,732</td></tr>
+            <tr class="tot"><td>Cash flow to us</td><td style="text-align:right">+443</td><td>+887</td></tr>
           </tbody>
         </table>
       </div>
       <div class="story">
-        <p>Of our Fort St. John properties, this is the least flattering, and I picked it on purpose: it's the kind of house most clients buy, shown in an ordinary year with the costs that come with it.</p>
+        <p>Of our Fort St. John properties, this is the least flattering, and I picked it on purpose: it's the kind of house most clients buy, shown with the year it's actually having.</p>
         <p>The kind of property I look for: a newer house with a self-contained suite, so two rents share one roof, one lot and one mortgage. Separate meters and heating, extra soundproofing between floors.</p>
-        <p>2026 has been a real-world year. One month sat almost empty between tenants, and finding new ones cost C$3,000 in placement fees. Rent collected so far averages C$5,452 a month against a full C$6,000. It still paid us about C$690 a month after everything, and fully rented months have netted C$1,400 to C$1,900.</p>
-        <p>Both suites rent furnished, with utilities, internet and housekeeping included, so we pay those out of the rent. Over the last 12 months they cost about C$580 a month. Set them aside and the regular running costs (management, repairs, lawn care, property tax and insurance) came to about 30% of the remaining rent, right where my models put it. Adding this year's two re-renting fees brings it to 35%. What made the year look expensive was the gap between tenants, not the running costs.</p>
-        <p>At a 5% mortgage rate, the cash flow so far would be about C$390 a month: thinner, still positive. We value it at what we paid, with no growth assumed. The house wasn't bought to be sold soon, and the coverage tests I use are built for years like this one.</p>
+        <p>The last 12 months were a real-world stretch. One month sat almost empty between tenants, and finding new ones cost C$3,000 in placement fees. It still paid us about C$440 a month after everything. The normal-year column is the same house with 4% vacancy and a re-renting allowance, and its 2025 statements came in slightly better than that.</p>
+        <p>Both suites rent furnished, with utilities, internet and housekeeping included, so we pay those out of the rent. Set them aside and the regular running costs (management, repairs, lawn care, property tax and insurance) come to about 30% of the remaining rent, right where my models put it. What made the year look expensive was the gap between tenants, not the running costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8420 -->
+<section class="sec" id="pf-8420">
+  <div class="w">
+    <p class="kick">Property 2 · Fort St. John</p>
+    <h2>8420 81 Street, Fort St. John</h2>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>House with a suite<small>main home over a self-contained suite, extra room down and a bonus room over the garage</small></dd></div>
+      <div><dt>Bought</dt><dd>May 2026<small>C$690,000, furnished</small></dd></div>
+      <div><dt>Value used here</dt><dd>C$650,000<small>what we paid, less about C$40,000 of furnishings</small></dd></div>
+      <div><dt>Cash in</dt><dd>About C$156,300<small>20% down, transfer tax, legal and set-up</small></dd></div>
+      <div><dt>Mortgage</dt><dd>C$552,000, 30 years<small>shown at 5% (see note)</small></dd></div>
+      <div><dt>Rent</dt><dd>C$6,205 a month<small>both units, furnished</small></dd></div>
+      <div><dt>Occupancy</dt><dd>Full since June<small>no vacancy yet</small></dd></div>
+      <div><dt>Managed by</dt><dd>The same local manager<small>10% of rent collected</small></dd></div>
+    </dl>
+    <div class="two">
+      <div class="tw" style="margin-top:0">
+        <table class="cf" style="min-width:0">
+          <thead><tr><th>C$ a month</th><th style="text-align:right">Jun–Nov 2026</th><th>Normal year</th></tr></thead>
+          <tbody>
+            <tr><td>Rent collected</td><td style="text-align:right">6,205</td><td>5,957</td></tr>
+            <tr><td>Property management (10%)</td><td style="text-align:right">−621</td><td>−596</td></tr>
+            <tr><td>Utilities, internet, cleaning, repairs, GST</td><td style="text-align:right">−802</td><td>−802</td></tr>
+            <tr><td>Re-renting allowance</td><td style="text-align:right">0</td><td>−125</td></tr>
+            <tr><td>Property tax</td><td style="text-align:right">−459</td><td>−459</td></tr>
+            <tr><td>Insurance</td><td style="text-align:right">−232</td><td>−232</td></tr>
+            <tr class="sub"><td>Net operating income</td><td style="text-align:right">4,091</td><td>3,743</td></tr>
+            <tr><td>Mortgage payment at 5%</td><td style="text-align:right">−2,946</td><td>−2,946</td></tr>
+            <tr class="tot"><td>Cash flow to us</td><td style="text-align:right">+1,145</td><td>+797</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="story">
+        <p>On the same street as 8419 and built to the same standard. We bought it furnished at close to asking, so its starting value is full price, and I value it here without the furniture.</p>
+        <p>Six months in, both units have stayed rented and it has paid us about C$1,145 a month. That won't hold every month, so the normal-year column builds in 4% vacancy and the cost of re-renting, the same allowances 8419 is living through now.</p>
+        <p>Side by side, the two show the range I'd expect a client's house to land in: a good stretch and a rough one, around a normal year of roughly C$800 to C$900 a month at a 5% mortgage.</p>
       </div>
     </div>
   </div>
@@ -229,29 +226,27 @@
 <section class="sec off" id="pf-irr">
   <div class="w">
     <p class="kick">The bottom line: annual return (IRR)</p>
-    <h2>What our dollars have earned here, and what they're likely to earn</h2>
-    <p class="intro">IRR is the one number that counts everything: the down payment, buying costs and set-up, every month's cash flow, money taken out by refinancing, and what we'd walk away with after selling costs. It's the yearly return on our own cash, before income tax.</p>
+    <h2>What our dollars are likely to earn here</h2>
+    <p class="intro">IRR is the one number that counts everything: the down payment, buying costs and set-up, every month's cash flow, the mortgage being paid down, any growth in value, and what we'd walk away with after selling costs. It's the yearly return on our own cash, before income tax.</p>
     <div class="tw">
       <table>
-        <thead><tr><th>Property</th><th class="num">Since we bought,<br>if sold today</th><th class="num">Held 10 years:<br>values flat</th><th class="num">Values<br>+2% a year</th><th class="num">Values<br>+3.5% a year</th></tr></thead>
+        <thead><tr><th>Property</th><th class="num">Held 10 years:<br>values flat</th><th class="num">Values<br>+2% a year</th><th class="num">Values<br>+3.5% a year</th></tr></thead>
         <tbody>
-          <tr><td>Kitimat townhouse<small>bought June 2020</small></td><td class="num">about 39%</td><td class="num">35%</td><td class="num">35%</td><td class="num">35%</td></tr>
-          <tr><td>Fort St. John house with suite<small>bought January 2024</small></td><td class="num">about 5%</td><td class="num">14%</td><td class="num">16%</td><td class="num">17%</td></tr>
-          <tr class="hl"><td>Both together</td><td class="num">about 26%</td><td class="num">22%</td><td class="num">23%</td><td class="num">25%</td></tr>
+          <tr><td>8419 81 Street<small>bought January 2024</small></td><td class="num">9%</td><td class="num">13%</td><td class="num">16%</td></tr>
+          <tr><td>8420 81 Street<small>bought May 2026</small></td><td class="num">10%</td><td class="num">14%</td><td class="num">17%</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">"If sold today" values Kitimat at its refinance appraisal (C$350,000) and Fort St. John at what we paid, less 3.3% selling costs. The 10-year columns run from each purchase date, with rents rising 2.5% a year, costs 3%, Fort St. John's operating income at its 25-month actual average, and no further refinancing. Estimates, not guarantees; see the notes below.</p>
+    <p class="note">Each row runs 10 years from its purchase date with a 5% mortgage: actual results so far, then a normal year with rents rising 2.5% a year, costs 3%, 4% vacancy, a re-renting allowance, no further refinancing and 3.3% selling costs. 8420's starting value excludes its furnishings. Estimates, not guarantees; see the notes below.</p>
     <ul class="pts">
-      <li><strong>Kitimat's number isn't a forecast for anyone</strong><span>We bought in 2020 with a mortgage under 2.5%, and refinancing handed back most of our original cash within about two years. At today's rates that's hard to repeat. It's also why its 10-year return barely moves with prices: with most of our cash already back, a sale years from now changes little.</span></li>
-      <li><strong>Fort St. John is the realistic template</strong><span>Bought at 2024 prices and today's kind of rate. Held 10 years, it works out to roughly 14% to 17% a year before tax across the three value paths, in line with the model on the <a href="one-house-fifteen-years.html" style="color:var(--red)">One House</a> page.</span></li>
-      <li><strong>The risk is time</strong><span>Nearly three years in, Fort St. John has returned only about 5% a year, because the costs of buying and selling weigh heavily in the early years. Returns like these need a long hold, cash reserves and no forced sale.</span></li>
+      <li><strong>Why there's no "if sold today" column</strong><span>Buying and selling costs weigh heavily in the first few years, so a house held two years, or six months, looks flat or negative if you sell it. That says more about transaction costs than about the house. These are long holds, and the table shows them that way.</span></li>
+      <li><strong>Fort St. John is the realistic template</strong><span>Bought at today's kind of prices and planned at a 5% rate. Held 10 years, these two work out to roughly 9% to 17% a year before tax, depending mostly on what values do.</span></li>
+      <li><strong>The risk is time</strong><span>Returns like these need a long hold, cash reserves and no forced sale. A rough year like 8419's is survivable when it's planned for; a forced sale in year two is what turns it into a loss.</span></li>
       <li><strong>The other end of the range</strong><span>Our best performer, a four-door we bought in 2022, brings in rent after costs of about 10% of what we paid each year. It's the exception, not the plan.</span></li>
       <li><strong>What I'd expect for a dollar placed today (my opinion)</strong><span>Low-to-mid teens a year over a 10-year hold, before tax, with a real chance of a flat or negative first few years if you had to sell early.</span></li>
     </ul>
   </div>
 </section>
-
 
 <!-- WHAT THEY SHOW -->
 <section class="sec">
@@ -259,9 +254,9 @@
     <p class="kick">What these two show</p>
     <h2>Cash flow first, because prices don't move on schedule</h2>
     <div class="eg g3">
-      <div class="card red"><span class="n">Refinancing</span><h3>The bigger mortgage didn't break it</h3><p>Kitimat gave back about C$50,000 of equity for the next purchase and still clears close to C$900 a month. That's what the refinance tests are for.</p></div>
-      <div class="card"><span class="n">Turnover</span><h3>Vacancy and re-renting are real costs</h3><p>A slow month, lower rents between tenants and two placements have cost Fort St. John about C$8,700 so far this year. Budget for it, and keep reserves for it.</p></div>
-      <div class="card"><span class="n">Values</span><h3>We don't count on prices</h3><p>Every return on this page holds Fort St. John at what we paid. If values rise, that's a bonus; the monthly income is the plan.</p></div>
+      <div class="card red"><span class="n">The wheel</span><h3>Where 8419's down payment came from</h3><p>About C$50,000 of it came out of our Kitimat townhouse, refinanced after values rose. The bigger mortgage didn't break Kitimat: it still clears close to C$900 a month. That's what the refinance tests are for.</p></div>
+      <div class="card"><span class="n">Turnover</span><h3>Vacancy and re-renting are real costs</h3><p>A slow month, lower rents between tenants and two placements have cost 8419 about C$10,000 over the last 12 months. Budget for it, and keep reserves for it.</p></div>
+      <div class="card"><span class="n">Values</span><h3>Growth is the upside, not the plan</h3><p>The "values flat" column holds both houses at what we paid. I expect Fort St. John values to rise, and that's where the bigger numbers come from, but the monthly income has to work without it.</p></div>
     </div>
     <p class="note">See the rules I use for buying and refinancing on <a href="spinning-wheel.html#sw-rules" style="color:var(--red)">The Spinning Wheel</a> page.</p>
   </div>
@@ -306,10 +301,11 @@
 
 <!-- SOURCES -->
 <div class="w src">
-  <p><b>Where the numbers come from.</b> Rents and operating costs from our property managers' 2026 statements (Kitimat to October 8; Fort St. John January 1 to October 22, cash basis). Property taxes from the 2026 tax notices. Fort St. John insurance from the current policy. Kitimat strata fees and insurance are close estimates; repairs are the last full year's actual. Purchase prices from land title records. Mortgage balance and payment for Kitimat from the September 2026 statement. All figures before income tax.</p>
-  <p><b>How the returns are estimated.</b> Kitimat is shown with 20% down at purchase plus transfer tax, legal and about C$5,000 of set-up, about C$50,000 taken out by refinancing in mid-2022, and today's actual mortgage balance; rent from August 2020; earlier years' strata fees, taxes and insurance estimated from today's figures. Fort St. John includes an estimated C$10,000 for set-up and furnishing; income for February to July 2024 and April to May 2025 is estimated from the months either side.</p>
-  <p><b>Financing note.</b> To keep the Fort St. John example simple and comparable, it is shown as a standard purchase with 20% down and a 30-year mortgage at 3.99%, our current rate on that property. Our actual financing history on it differs.</p>
-  <p><b>Disclosure.</b> I'm a licensed real estate advisor with Engel &amp; Völkers Vancouver. These are properties my wife and I own; they are not for sale and this page is not an offer. I earn a commission when clients buy or sell through me. The Enough by Design plan is a separate, paid engagement, and if I refer you to an agent in another market, I may receive a referral fee, which I'll disclose to you in writing. Past results on two properties don't predict future results on any property. For education and discussion only; not financial, legal or tax advice.</p>
+  <p><b>Where the numbers come from.</b> Rents and operating costs from our property manager's statements (cash basis): 8419 for the 12 months to December 8, 2026, plus 2024 and 2025 for the return estimates; 8420 for June to November 2026. Property taxes from the 2026 tax notice and tax roll. Insurance from the current policies. Purchase prices from land title and board records. All figures before income tax.</p>
+  <p><b>How the returns are estimated.</b> Cash in is 20% down plus transfer tax, about C$1,500 of legal, and set-up of about C$10,000 (8419) or C$5,000 (8420, bought furnished). Actual net income is used for each month we have it, then a normal year: 4% vacancy, 10% management, running costs at their actual level, C$1,500 a year for re-renting, rents rising 2.5% and costs 3% a year. Sale after 10 years at the value shown, less 3.3% selling costs and the remaining mortgage. The model is checked against a second, independent calculation.</p>
+  <p><b>Financing note.</b> To keep the two comparable, both are shown as standard purchases with 20% down and a 30-year mortgage at 5%, the rate I use for planning. Our actual financing differs: our rate on 8419 is 3.99%, which adds about C$300 a month to its cash flow.</p>
+  
+<p><b>Disclosure.</b> I'm a licensed real estate advisor with Engel &amp; Völkers Vancouver. These are properties my wife and I own; they are not for sale and this page is not an offer. I earn a commission when clients buy or sell through me. The Enough by Design plan is a separate, paid engagement, and if I refer you to an agent in another market, I may receive a referral fee, which I'll disclose to you in writing. Past results on two properties don't predict future results on any property. For education and discussion only; not financial, legal or tax advice.</p>
 </div>
 
 </div>
