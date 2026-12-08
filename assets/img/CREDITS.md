@@ -30,3 +30,16 @@ All photos from Unsplash (Unsplash License). Web-sized copies (2000px wide).
 | ec-kits-pool-skyline.jpg | Kyle Pearce | https://commons.wikimedia.org/wiki/File:Kitsilano_Pool_view.jpg | CC BY-SA 2.0 | Kitsilano header + hub card |
 | ec-cambie-city-hall-night.jpg | Kenny Louie | https://commons.wikimedia.org/wiki/File:City_Hall_(6868486297).jpg | CC BY 2.0 | Cambie header + hub card |
 | ec-mount-pleasant-east-van-night.jpg | Kenny Louie | https://commons.wikimedia.org/wiki/File:EAST_VAN_at_night_(7023328247).jpg | CC BY 2.0 | Mount Pleasant header + hub card (sculpture: "East Van" by Ken Lum, 2010) |
+
+## Saint John, NB (Wikimedia Commons, 1280px copies; credit and licence link required unless public domain / CC0)
+
+| File | Photographer | Source | Licence | Use |
+|---|---|---|---|---|
+| ec-saint-john-uptown-aerial.jpg | Quintin Soloviev | https://commons.wikimedia.org/wiki/File:Aerial_view_of_uptown_Saint_John,_New_Brunswick,_Canada.jpg | CC BY 4.0 | Saint John investor brief, hero banner |
+| ec-saint-john-port-container-terminal.jpg | Quintin Soloviev | https://commons.wikimedia.org/wiki/File:Port_of_Saint_John_in_New_Brunswick,_Canada.jpg | CC BY 4.0 | Saint John investor brief, port figure |
+| ec-saint-john-princess-street.jpg | Sajith T S | https://commons.wikimedia.org/wiki/File:Saint_John,_New_Brunswick_-_52585567722.jpg | CC BY-SA 2.0 | Saint John investor brief, street-level strip |
+| ec-saint-john-uptown-brick-blocks.jpg | Sajith T S | https://commons.wikimedia.org/wiki/File:Saint_John,_New_Brunswick_-_52586476900.jpg | CC BY-SA 2.0 | Saint John investor brief, street-level strip |
+| ec-saint-john-germain-street-rowhouses.jpg | DDD | https://commons.wikimedia.org/wiki/File:Saint_John_New_Brunswick_street_scape,_Germain_St..jpg | Public domain | Saint John investor brief, street-level strip (2006 photo) |
+| ec-saint-john-market-slip-patios.jpg | Cusack5239 | https://commons.wikimedia.org/wiki/File:HPIM0137.JPG | CC0 | Saint John investor brief, street-level strip (2009 photo; people visible) |
+| ec-saint-john-city-market.jpg | Tony Webster | https://commons.wikimedia.org/wiki/File:St._John_City_Market_(21713520090).jpg | CC BY-SA 2.0 | Saint John investor brief, street-level strip |
+| ec-saint-john-harbour-cruise-ship.jpg | Greg Hickman | https://commons.wikimedia.org/wiki/File:Carnival_Victory.jpg | CC BY 2.0 | Saint John investor brief, street-level strip (2007 photo) |
