@@ -400,7 +400,7 @@ html:not(.embed) .intro h2{display:none}
 var lastH = 0;
 function postHeight(){
   if (!new URLSearchParams(location.search).has('embed') || window.parent === window) return;
-  requestAnimationFrame(function(){ var h = Math.ceil(document.documentElement.scrollHeight); if (!(Math.abs(h - lastH) <= 2)) { lastH = h; window.parent.postMessage({type:'ec-calc-height', h:h}, '*'); } });
+  requestAnimationFrame(function(){ var m = document.querySelector('main'); var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 24); if (!(Math.abs(h - lastH) <= 2)) { lastH = h; window.parent.postMessage({type:'ec-calc-height', h:h}, '*'); } });
 }
 if (new URLSearchParams(location.search).has('embed')) {
   document.documentElement.classList.add('embed');
