@@ -19,3 +19,7 @@ Also hosted here: `spinning-wheel/index.html`, the Spinning Wheel Calculator
 scenario links use `#s=appr_rate_ltv_term_reinvest_rentPct_years_downturn`; engine assumptions match one-house-fifteen-years.html).
 
 Also hosted here: `reports/<report>/index.html`, client-facing reports (see `reports/README.md`).
+
+Also hosted here: `buying-calculator/index.html`, the home-buying cost calculator
+(embedded on ericcoulombe.com/buying.html with `?embed=1`). Rules (down payment tiers, CMHC premiums,
+BC property transfer tax, stress test) were checked December 2026; review them when federal or BC rules change.
