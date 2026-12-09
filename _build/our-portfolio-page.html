@@ -1,4 +1,4 @@
-<!-- EC page block: Our Portfolio (our-portfolio.html) v1.0 2026-11-08 (IRR inputs confirmed by Eric). v1.0.1 2026-11-08: disclosure adds paid plan and referral fees. Figures from PM statements, tax notices, land title and mortgage statements.  v1.0.2 2026-12-08: Kitimat note explains why its 10-yr IRR barely moves with prices.  v1.1 2026-12-08: two Fort St. John houses (8419 and 8420) replace Kitimat + 8419; normal-year columns; returns at a 5% planning rate; no combined row or "if sold today" column; Kitimat kept as a refinance story card. Model: pf/fsj_model.py.  v1.1.1 2026-12-08: adds "How hard I'm swinging" opinion note.  v1.1.2 2026-12-08: template line splits no-growth vs growth returns. -->
+<!-- EC page block: Our Portfolio (our-portfolio.html) v1.0 2026-11-08 (IRR inputs confirmed by Eric). v1.0.1 2026-11-08: disclosure adds paid plan and referral fees. Figures from PM statements, tax notices, land title and mortgage statements.  v1.0.2 2026-12-08: Kitimat note explains why its 10-yr IRR barely moves with prices.  v1.1 2026-12-08: two Fort St. John houses (8419 and 8420) replace Kitimat + 8419; normal-year columns; returns at a 5% planning rate; no combined row or "if sold today" column; Kitimat kept as a refinance story card. Model: pf/fsj_model.py.  v1.1.1 2026-12-08: adds "How hard I'm swinging" opinion note.  v1.1.2 2026-12-08: template line splits no-growth vs growth returns.  v1.2 2026-12-08: imagery pass (pilot): hero photo of 8420, "where the rent goes" bar per house (normal year; mortgage split into interest and principal, first-year average at 5%), IRR table redrawn as a range chart. No figures changed. -->
 <link rel="stylesheet" href="https://stats.ericcoulombe.com/assets/fonts/ev-fonts.css">
 <style>
 #ec-pf{--red:#B7202E;--ink:#1F2124;--char:#262626;--body:#45484D;--muted:#5E6166;--line:#E2E2DF;--off:#F4F4F2;color:var(--body);font-family:'Engel Voelkers Text','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6}
@@ -115,6 +115,58 @@
 #ec-pf .tile b{display:block;font-family:'Engel Voelkers Head',Georgia,serif;font-size:40px;line-height:1.1;color:var(--ink);font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
 #ec-pf .tile small{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
 @media (max-width:900px){#ec-pf .facts{grid-template-columns:repeat(2,1fr)}#ec-pf .two{grid-template-columns:1fr;gap:28px}}
+
+/* v1.2 imagery pass */
+#ec-pf .ph{margin:0 0 20px}
+#ec-pf .ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%;background:var(--off)}
+#ec-pf .ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+#ec-pf .split{margin:40px 0 0}
+#ec-pf .split .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:12px}
+#ec-pf .split .hd b{font-family:'Engel Voelkers Head',Georgia,serif;font-size:20px;color:var(--ink);font-weight:600}
+#ec-pf .split .hd span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+#ec-pf .split .bar{display:flex;gap:2px;height:40px}
+#ec-pf .split .bar i{display:block;min-width:4px}
+#ec-pf .split .key{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+#ec-pf .split .key li{padding:12px 0 0;min-width:0;font-size:14px;line-height:1.4}
+#ec-pf .split .key li>*{padding-right:10px}
+#ec-pf .split .key b{display:block;font-size:18px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#ec-pf .split .key span{display:block;color:var(--ink);font-weight:600}
+#ec-pf .split .key small{display:block;font-size:13px;color:var(--muted)}
+#ec-pf .split .k1{background:#C9CBCE}
+#ec-pf .split .k2{background:#8A8D92}
+#ec-pf .split .k3{background:var(--ink)}
+#ec-pf .split .k4{background:var(--red)}
+#ec-pf .split .key li{background:none !important}
+#ec-pf .split .ours{margin-top:16px;font-size:16px !important;color:var(--ink);border-left:4px solid var(--red);padding:2px 0 2px 14px;max-width:760px}
+#ec-pf .rng{margin-top:36px}
+#ec-pf .rng .lg{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px;padding:0;list-style:none;font-size:14px;color:var(--ink)}
+#ec-pf .rng .lg li{display:flex;align-items:center;gap:8px}
+#ec-pf .rng .lg i{display:block;width:14px;height:14px}
+#ec-pf .rng .row{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#ec-pf .rng .lab b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+#ec-pf .rng .lab small{display:block;font-size:13px;color:var(--muted)}
+#ec-pf .rng .trk{position:relative;height:44px;background:#fff}
+#ec-pf .rng .trk i{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-style:normal;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+#ec-pf .rng .a{background:var(--ink);color:#fff}
+#ec-pf .rng .b{background:var(--red);color:#fff}
+#ec-pf .rng .c{background:#EBC3C6;color:var(--ink)}
+#ec-pf .rng .ax{display:grid;grid-template-columns:200px 1fr;gap:20px;border-top:1px solid var(--line);padding-top:8px}
+#ec-pf .rng .ax div{position:relative;height:18px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#ec-pf .rng .ax div span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+#ec-pf .rng .ax div span:first-child{transform:none}
+#ec-pf .rng .ax div span:last-child{transform:translateX(-100%)}
+@media (max-width:900px){
+  #ec-pf .split .bar{height:32px}
+  #ec-pf .split .key{flex-wrap:wrap;gap:0}
+  #ec-pf .split .key li{flex:0 0 50% !important;border-top:4px solid transparent;margin-top:14px;padding-top:8px}
+  #ec-pf .split .key li.k1{border-top-color:#C9CBCE}
+  #ec-pf .split .key li.k2{border-top-color:#8A8D92}
+  #ec-pf .split .key li.k3{border-top-color:var(--ink)}
+  #ec-pf .split .key li.k4{border-top-color:var(--red)}
+  #ec-pf .rng .row,#ec-pf .rng .ax{grid-template-columns:1fr;gap:8px}
+  #ec-pf .rng .trk{height:38px}
+  #ec-pf .rng .trk i{font-size:14px;padding-right:7px}
+}
 </style>
 
 <div id="ec-pf">
@@ -132,9 +184,15 @@
         <p>Both houses pay us every month after every cost and a mortgage at 5%. In a normal year each clears roughly C$800 to C$900 a month. Rising prices would add to that, and I expect some, but neither house needs them to work.</p>
       </div>
     </div>
+    <div>
+    <figure class="ph">
+      <img src="https://stats.ericcoulombe.com/assets/img/current-opportunities/portfolio-fsj-dark-suited-house.jpg" width="1024" height="768" alt="8420 81 Street, Fort St. John: a newer charcoal house with a self-contained suite, in winter">
+      <figcaption>8420 81 Street, Fort St. John. One of the two houses on this page; ours, not for sale.</figcaption>
+    </figure>
     <div class="tiles" role="list" aria-label="Monthly cash flow after all costs and the mortgage">
       <div class="tile" role="listitem"><span>8419 81 Street</span><b>+C$887</b><small>a month in a normal year; +C$443 over the last 12 months, after a vacant month and two re-rentals</small></div>
       <div class="tile ink" role="listitem"><span>8420 81 Street</span><b>+C$797</b><small>a month in a normal year; +C$1,145 a month since we bought it in June, fully rented</small></div>
+    </div>
     </div>
   </div>
 </div>
@@ -154,6 +212,19 @@
       <div><dt>Rent</dt><dd>C$6,000 a month<small>both units, furnished, since May 2026</small></dd></div>
       <div><dt>Managed by</dt><dd>A local property manager<small>10% of rent collected</small></dd></div>
     </dl>
+    <figure class="split">
+      <div class="hd"><b>Where a normal month's rent goes</b><span>C$5,760 collected, after 4% vacancy</span></div>
+      <div class="bar" role="img" aria-label="Of C$5,760 collected in a normal month at 8419 81 Street: C$2,141 runs the house, C$2,097 is mortgage interest, C$635 pays down the mortgage and C$887 is cash flow.">
+        <i class="k1" style="flex:2141 1 0"></i><i class="k2" style="flex:2097 1 0"></i><i class="k3" style="flex:635 1 0"></i><i class="k4" style="flex:887 1 0"></i>
+      </div>
+      <ul class="key">
+        <li class="k1" style="flex:2141 1 0"><b>C$2,141</b><span>Running the house</span><small>management, utilities, repairs, re-renting, tax, insurance</small></li>
+        <li class="k2" style="flex:2097 1 0"><b>C$2,097</b><span>Mortgage interest</span><small>the bank's share</small></li>
+        <li class="k3" style="flex:635 1 0"><b>C$635</b><span>Mortgage paid down</span><small>equity</small></li>
+        <li class="k4" style="flex:887 1 0"><b>C$887</b><span>Cash flow</span><small>to us</small></li>
+      </ul>
+      <p class="ours">About C$1,522 of every C$5,760 ends up ours: C$887 in cash and C$635 of mortgage paid off. The paid-off share is the average for the first year of a 30-year mortgage at 5%, and it grows every year.</p>
+    </figure>
     <div class="two">
       <div class="tw" style="margin-top:0">
         <table class="cf" style="min-width:0">
@@ -196,6 +267,19 @@
       <div><dt>Occupancy</dt><dd>Full since June<small>no vacancy yet</small></dd></div>
       <div><dt>Managed by</dt><dd>The same local manager<small>10% of rent collected</small></dd></div>
     </dl>
+    <figure class="split">
+      <div class="hd"><b>Where a normal month's rent goes</b><span>C$5,957 collected, after 4% vacancy</span></div>
+      <div class="bar" role="img" aria-label="Of C$5,957 collected in a normal month at 8420 81 Street: C$2,214 runs the house, C$2,261 is mortgage interest, C$685 pays down the mortgage and C$797 is cash flow.">
+        <i class="k1" style="flex:2214 1 0"></i><i class="k2" style="flex:2261 1 0"></i><i class="k3" style="flex:685 1 0"></i><i class="k4" style="flex:797 1 0"></i>
+      </div>
+      <ul class="key">
+        <li class="k1" style="flex:2214 1 0"><b>C$2,214</b><span>Running the house</span><small>management, utilities, repairs, re-renting, tax, insurance</small></li>
+        <li class="k2" style="flex:2261 1 0"><b>C$2,261</b><span>Mortgage interest</span><small>the bank's share</small></li>
+        <li class="k3" style="flex:685 1 0"><b>C$685</b><span>Mortgage paid down</span><small>equity</small></li>
+        <li class="k4" style="flex:797 1 0"><b>C$797</b><span>Cash flow</span><small>to us</small></li>
+      </ul>
+      <p class="ours">About C$1,482 of every C$5,957 ends up ours: C$797 in cash and C$685 of mortgage paid off. The paid-off share is the average for the first year of a 30-year mortgage at 5%, and it grows every year.</p>
+    </figure>
     <div class="two">
       <div class="tw" style="margin-top:0">
         <table class="cf" style="min-width:0">
@@ -228,23 +312,30 @@
     <p class="kick">The bottom line: annual return (IRR)</p>
     <h2>What our dollars are likely to earn here</h2>
     <p class="intro">IRR is the one number that counts everything: the down payment, buying costs and set-up, every month's cash flow, the mortgage being paid down, any growth in value, and what we'd walk away with after selling costs. It's the yearly return on our own cash, before income tax.</p>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Property</th><th class="num">Held 10 years:<br>values flat</th><th class="num">Values<br>+2% a year</th><th class="num">Values<br>+3.5% a year</th></tr></thead>
-        <tbody>
-          <tr><td>8419 81 Street<small>bought January 2024</small></td><td class="num">9%</td><td class="num">13%</td><td class="num">16%</td></tr>
-          <tr><td>8420 81 Street<small>bought May 2026</small></td><td class="num">10%</td><td class="num">14%</td><td class="num">17%</td></tr>
-        </tbody>
-      </table>
+    <div class="rng" role="list" aria-label="Estimated annual return over a 10-year hold, by house and price-growth scenario">
+      <ul class="lg" aria-hidden="true">
+        <li><i style="background:var(--ink)"></i>Values flat: rent and mortgage paydown only</li>
+        <li><i style="background:var(--red)"></i>Values +2% a year</li>
+        <li><i style="background:#EBC3C6"></i>Values +3.5% a year</li>
+      </ul>
+      <div class="row" role="listitem" aria-label="8419 81 Street, held 10 years: 9% a year with values flat, 13% with values rising 2% a year, 16% with values rising 3.5% a year">
+        <div class="lab"><b>8419 81 Street</b><small>bought January 2024</small></div>
+        <div class="trk" aria-hidden="true"><i class="c" style="width:80%">16%</i><i class="b" style="width:65%">13%</i><i class="a" style="width:45%">9%</i></div>
+      </div>
+      <div class="row" role="listitem" aria-label="8420 81 Street, held 10 years: 10% a year with values flat, 14% with values rising 2% a year, 17% with values rising 3.5% a year">
+        <div class="lab"><b>8420 81 Street</b><small>bought May 2026</small></div>
+        <div class="trk" aria-hidden="true"><i class="c" style="width:85%">17%</i><i class="b" style="width:70%">14%</i><i class="a" style="width:50%">10%</i></div>
+      </div>
+      <div class="ax" aria-hidden="true"><span></span><div><span style="left:0">0%</span><span style="left:25%">5%</span><span style="left:50%">10%</span><span style="left:75%">15%</span><span style="left:100%">20% a year</span></div></div>
     </div>
-    <p class="note">Each row runs 10 years from its purchase date with a 5% mortgage: actual results so far, then a normal year with rents rising 2.5% a year, costs 3%, 4% vacancy, a re-renting allowance, no further refinancing and 3.3% selling costs. 8420's starting value excludes its furnishings. Estimates, not guarantees; see the notes below.</p>
+    <p class="note">Each bar runs 10 years from its purchase date with a 5% mortgage: actual results so far, then a normal year with rents rising 2.5% a year, costs 3%, 4% vacancy, a re-renting allowance, no further refinancing and 3.3% selling costs. 8420's starting value excludes its furnishings. Estimates, not guarantees; see the notes below.</p>
     <ul class="pts">
-      <li><strong>Why there's no "if sold today" column</strong><span>Buying and selling costs weigh heavily in the first few years, so a house held two years, or six months, looks flat or negative if you sell it. That says more about transaction costs than about the house. These are long holds, and the table shows them that way.</span></li>
+      <li><strong>Why there's no "if sold today" column</strong><span>Buying and selling costs weigh heavily in the first few years, so a house held two years, or six months, looks flat or negative if you sell it. That says more about transaction costs than about the house. These are long holds, and the chart shows them that way.</span></li>
       <li><strong>Fort St. John is the realistic template</strong><span>Bought at today's kind of prices and planned at a 5% rate. Held 10 years, these two work out to about 9% to 10% a year before tax with no price growth at all, and 13% to 17% if values rise 2% to 3.5% a year.</span></li>
       <li><strong>The risk is time</strong><span>Returns like these need a long hold, cash reserves and no forced sale. A rough year like 8419's is survivable when it's planned for; a forced sale in year two is what turns it into a loss.</span></li>
       <li><strong>The other end of the range</strong><span>Our best performer, a four-door we bought in 2022, brings in rent after costs of about 10% of what we paid each year. It's the exception, not the plan.</span></li>
       <li><strong>What I'd expect for a dollar placed today (my opinion)</strong><span>Low-to-mid teens a year over a 10-year hold, before tax, with a real chance of a flat or negative first few years if you had to sell early.</span></li>
-      <li><strong>How hard I'm swinging (my opinion)</strong><span>For my own money, I think Fort St. John is worth a hard swing: values have lagged the rest of the north for years, I expect that gap to close, and we keep buying there. For clients I'm more careful. I size every purchase so it works on the flat-values column with reserves in place, because your swing should match your situation, not mine.</span></li>
+      <li><strong>How hard I'm swinging (my opinion)</strong><span>For my own money, I think Fort St. John is worth a hard swing: values have lagged the rest of the north for years, I expect that gap to close, and we keep buying there. For clients I'm more careful. I size every purchase so it works on the flat-values case with reserves in place, because your swing should match your situation, not mine.</span></li>
     </ul>
   </div>
 </section>
@@ -257,7 +348,7 @@
     <div class="eg g3">
       <div class="card red"><span class="n">The wheel</span><h3>Where 8419's down payment came from</h3><p>About C$50,000 of it came out of our Kitimat townhouse, refinanced after values rose. The bigger mortgage didn't break Kitimat: it still clears close to C$900 a month. That's what the refinance tests are for.</p></div>
       <div class="card"><span class="n">Turnover</span><h3>Vacancy and re-renting are real costs</h3><p>A slow month, lower rents between tenants and two placements have cost 8419 about C$10,000 over the last 12 months. Budget for it, and keep reserves for it.</p></div>
-      <div class="card"><span class="n">Values</span><h3>Growth is the upside, not the plan</h3><p>The "values flat" column holds both houses at what we paid. I expect Fort St. John values to rise, and that's where the bigger numbers come from, but the monthly income has to work without it.</p></div>
+      <div class="card"><span class="n">Values</span><h3>Growth is the upside, not the plan</h3><p>The "values flat" bar holds both houses at what we paid. I expect Fort St. John values to rise, and that's where the bigger numbers come from, but the monthly income has to work without it.</p></div>
     </div>
     <p class="note">See the rules I use for buying and refinancing on <a href="spinning-wheel.html#sw-rules" style="color:var(--red)">The Spinning Wheel</a> page.</p>
   </div>
