@@ -43,3 +43,9 @@ All photos from Unsplash (Unsplash License). Web-sized copies (2000px wide).
 | ec-saint-john-market-slip-patios.jpg | Cusack5239 | https://commons.wikimedia.org/wiki/File:HPIM0137.JPG | CC0 | Saint John investor brief, street-level strip (2009 photo; people visible) |
 | ec-saint-john-city-market.jpg | Tony Webster | https://commons.wikimedia.org/wiki/File:St._John_City_Market_(21713520090).jpg | CC BY-SA 2.0 | Saint John investor brief, street-level strip |
 | ec-saint-john-harbour-cruise-ship.jpg | Greg Hickman | https://commons.wikimedia.org/wiki/File:Carnival_Victory.jpg | CC BY 2.0 | Saint John investor brief, street-level strip (2007 photo) |
+
+## Kitimat, BC (Wikimedia Commons; credit and licence link required)
+
+| File | Photographer | Source | Licence | Use |
+|---|---|---|---|---|
+| ec-kitimat-townsite-douglas-channel.jpg | District of Kitimat | https://commons.wikimedia.org/wiki/File:Kitimat_aerial_of_townsite_and_Douglas_Channel.jpg | CC BY-SA 4.0 | Markets page, Kitimat card (2006 aerial) |
