@@ -1,0 +1,1087 @@
+<!-- EC Split Market block v2.0 - Dec. 22, 2026 update (November data): Bill C-42 in force, bond 3.39%, RBC 5.19%, Q3 population - built 2026-12-22 by Claude -->
+<style>
+.ecvmr{
+  --paper:#FAFAF8; --paper-2:#F1F1EE; --card:#FDFDFB; --ink:#1B1B1B; --ink-2:#4A4A48; --muted:#6E6E6A;
+  --rule:#DADAD5; --red:#B5202C; --red-deep:#7A1520; --red-light:#E8666F; --tint:#F8ECEC; --on-dark:#BDBDB7; --bar-2:#B9B9B2;
+  --display:'Work Sans','Helvetica Neue',Arial,sans-serif; --body:'Public Sans','Helvetica Neue',Arial,sans-serif;
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(16px,1.15vw,18px);line-height:1.55;-webkit-font-smoothing:antialiased;color-scheme:light
+}
+.ecvmr *,.ecvmr{box-sizing:border-box}
+.ecvmr img{max-width:100%;display:block}
+.ecvmr a{color:inherit}
+.ecvmr .wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ecvmr section{padding-block:clamp(56px,8vw,112px);border-bottom:1px solid var(--rule);scroll-margin-top:72px}
+.ecvmr section.alt{background:var(--paper-2)}
+.ecvmr h1,.ecvmr h2,.ecvmr h3{font-family:var(--display);text-wrap:balance;margin:0;color:inherit}
+.ecvmr h1{font-weight:300;font-size:clamp(2.6rem,6.6vw,5.8rem);line-height:1.02;letter-spacing:-0.03em}
+.ecvmr h2{font-weight:500;font-size:clamp(1.75rem,3.6vw,3rem);line-height:1.1;letter-spacing:-0.02em;max-width:26ch}
+.ecvmr h3{font-family:var(--body);font-weight:600;font-size:1.1rem;line-height:1.3}
+.ecvmr p{margin:0}
+.ecvmr .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.ecvmr .head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+.ecvmr .lede{font-size:clamp(1.05rem,1.5vw,1.28rem);color:var(--ink-2);max-width:62ch}
+.ecvmr .sub{color:var(--ink-2)}
+.ecvmr .note{font-size:.84rem;color:var(--muted);max-width:90ch}
+.ecvmr .stack-y{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ecvmr .grid{display:grid;gap:clamp(20px,3vw,40px)}
+.ecvmr .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ecvmr .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ecvmr .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.ecvmr .g3,.ecvmr .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){.ecvmr .g2,.ecvmr .g3,.ecvmr .g4{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr .topline{border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ecvmr .topline.r{border-color:var(--red)}
+.ecvmr .label{font-size:.84rem;font-weight:600;color:var(--ink-2)}
+.ecvmr .big{font-family:var(--display);font-weight:300;font-size:clamp(2.8rem,6vw,5rem);line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.ecvmr .mid{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.ecvmr .red{color:var(--red)}
+.ecvmr .chip{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;background:#E6E6E1;color:var(--ink)}
+.ecvmr .chip.held{background:var(--ink);color:var(--paper)}
+.ecvmr .chip.miss{background:var(--tint);color:var(--red)}
+.ecvmr .chip.ann{background:#DCDCD6;color:var(--ink)}
+.ecvmr .chip.sig{background:var(--tint);color:var(--red-deep)}
+.ecvmr .chip.prop{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--ink-2)}
+.ecvmr .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+.ecvmr table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(.88rem,1.05vw,.98rem)}
+.ecvmr th,.ecvmr td{padding:11px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.ecvmr th{font-weight:600;font-size:.8rem;color:var(--ink-2);border-bottom:2px solid var(--ink);white-space:nowrap}
+.ecvmr td.n,.ecvmr th.n{text-align:right;white-space:nowrap}
+.ecvmr td.neg{color:var(--red)}
+.ecvmr tr.key td{font-weight:600}
+.ecvmr td.now{font-weight:600}
+.ecvmr .panel{background:var(--paper-2);padding:clamp(18px,2.4vw,28px) clamp(18px,3vw,32px);min-width:0}
+.ecvmr .alt .panel{background:var(--card);border:1px solid var(--rule)}
+.ecvmr .callout{border-left:4px solid var(--red);padding:4px 0 4px 20px;max-width:70ch}
+.ecvmr .bar{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.ecvmr .bar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.ecvmr .bar .wm{font-family:var(--display);font-weight:500;font-size:1rem;letter-spacing:-0.01em;text-decoration:none;white-space:nowrap}
+.ecvmr .bar .wm span{color:var(--red)}
+.ecvmr .bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.ecvmr .bar nav::-webkit-scrollbar{display:none}
+.ecvmr .bar nav a{font-size:.78rem;font-weight:500;color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.ecvmr .bar nav a:hover{background:#E6E6E1;color:var(--ink)}
+.ecvmr .bar nav a.on{background:var(--ink);color:var(--paper)}
+.ecvmr .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+.ecvmr .secnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ecvmr .secnav a{font-size:.78rem;font-weight:500;color:var(--on-dark);text-decoration:none;padding:5px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px #444441}
+.ecvmr .secnav a:hover{background:#2E2E2C;color:var(--paper)}
+.ecvmr a:focus-visible,.ecvmr button:focus-visible,.ecvmr summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ecvmr .hero{background:var(--ink);color:var(--paper);border:none;padding-block:0}
+.ecvmr .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);padding-block:clamp(44px,7vw,96px);align-items:center}
+.ecvmr .hero .copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.ecvmr .hero .eyebrow{color:var(--red-light)}
+.ecvmr .hero .dek{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.3;max-width:30ch}
+.ecvmr .hero .by{font-size:.84rem;color:var(--on-dark)}
+.ecvmr .ridge{width:100%;height:auto;display:block}
+.ecvmr .ridge text{font-family:var(--body);font-size:13px}
+.ecvmr .herostats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ecvmr .herostats div{border-top:2px solid #444441;padding-top:10px;min-width:0}
+.ecvmr .herostats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.ecvmr .herostats span{font-size:.78rem;color:var(--on-dark);line-height:1.35;display:block;margin-top:4px}
+@media (max-width:860px){.ecvmr .hero .wrap{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr .view{background:var(--ink);color:var(--paper);border:none}
+.ecvmr .view .wrap{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1fr);gap:clamp(20px,4vw,64px)}
+.ecvmr .view .tag{display:flex;flex-direction:column;gap:10px}
+.ecvmr .view .tag .eyebrow{color:var(--red-light)}
+.ecvmr .view .num{font-family:var(--display);font-weight:300;font-size:clamp(3rem,7vw,6rem);line-height:.9;color:#3A3A38}
+.ecvmr .view blockquote{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.2vw,2.75rem);line-height:1.18;letter-spacing:-0.015em;text-wrap:balance;max-width:28ch;color:var(--paper)}
+.ecvmr .view .body{display:flex;flex-direction:column;gap:22px;min-width:0}
+.ecvmr .view .body p{color:var(--on-dark);max-width:62ch}
+@media (max-width:760px){.ecvmr .view .wrap{grid-template-columns:minmax(0,1fr)}
+.ecvmr .view .tag{flex-direction:row;align-items:baseline;gap:16px}
+}
+.ecvmr .div{display:grid;gap:10px}
+.ecvmr .div .row{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:12px;align-items:center}
+.ecvmr .div .t{position:relative;height:30px;background:linear-gradient(var(--rule),var(--rule)) 50% 0/1px 100% no-repeat}
+.ecvmr .div .t i{position:absolute;top:3px;height:24px;display:block}
+.ecvmr .div .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ecvmr .div .lab{font-size:.9rem}
+.ecvmr .axis{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:12px;font-size:.75rem;color:var(--muted)}
+.ecvmr .axis div{display:flex;justify-content:space-between}
+.ecvmr .hb{display:grid;gap:12px}
+.ecvmr .hb .row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:12px;align-items:center}
+.ecvmr .hb .t{height:26px;background:var(--paper-2)}
+.ecvmr .alt .hb .t{background:#E6E6E1}
+.ecvmr .hb .t i{display:block;height:26px}
+.ecvmr .hb .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.ecvmr .hb .row,.ecvmr .div .row,.ecvmr .axis{grid-template-columns:minmax(0,1fr) 64px}
+.ecvmr .hb .t,.ecvmr .div .t{grid-column:1/-1;order:3}
+.ecvmr .axis div{grid-column:1/-1}
+.ecvmr .axis>span{display:none}
+}
+.ecvmr .wf{display:grid;gap:8px}
+.ecvmr .wf .row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 88px;gap:12px;align-items:center}
+.ecvmr .wf .t{position:relative;height:28px;background:linear-gradient(var(--ink-2),var(--ink-2)) 35.29% 0/1px 100% no-repeat}
+.ecvmr .wf .t i{position:absolute;top:2px;height:24px;display:block}
+.ecvmr .wf .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:640px){.ecvmr .wf .row{grid-template-columns:minmax(0,1fr) 84px}
+.ecvmr .wf .t{grid-column:1/-1;order:3}
+}
+.ecvmr .cliff{display:grid;gap:22px}
+.ecvmr .cliff .row{display:grid;gap:8px}
+.ecvmr .cliff .t{height:44px;display:flex;align-items:center}
+.ecvmr .cliff .t i{display:block;height:44px}
+.ecvmr .cliff .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem}
+.ecvmr .cliff .cap b{font-family:var(--display);font-weight:500;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.ecvmr .pair{display:flex;align-items:flex-end;gap:14px;height:200px;border-bottom:2px solid var(--ink);padding-inline:8px}
+.ecvmr .pair>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;min-width:0}
+.ecvmr .pair i{display:block;width:100%;max-width:90px}
+.ecvmr .pair b{font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecvmr .pairx{display:flex;gap:14px;padding-inline:8px;margin-top:8px}
+.ecvmr .pairx span{flex:1;text-align:center;font-size:.78rem;color:var(--muted);line-height:1.3}
+.ecvmr .prob{display:flex;height:64px;width:100%}
+.ecvmr .prob>div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0;overflow:hidden;line-height:1.2}
+.ecvmr .prob b{font-family:var(--display);font-weight:500;font-size:1.4rem}
+.ecvmr .prob span{font-size:.8rem}
+.ecvmr .range{position:relative;height:150px;margin-top:8px}
+.ecvmr .range .ax{position:absolute;left:0;right:0;top:118px;height:1px;background:var(--ink)}
+.ecvmr .range .tk{position:absolute;top:112px;width:1px;height:12px;background:var(--ink)}
+.ecvmr .range .tl{position:absolute;top:128px;transform:translateX(-50%);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.ecvmr .range .bd{position:absolute;height:22px}
+.ecvmr .range .bl{position:absolute;font-size:.78rem;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+.ecvmr .range .mk{position:absolute;top:0;bottom:36px;width:0;border-left:2px dashed var(--red)}
+.ecvmr .range .ml{position:absolute;top:0;font-size:.75rem;color:var(--red);font-weight:600;white-space:nowrap;padding-left:6px}
+.ecvmr .scard{border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ecvmr .scard.bear{border-color:var(--red-deep)}
+.ecvmr .scard.bull{border-color:var(--bar-2)}
+.ecvmr .scard ul{margin:0;padding-left:18px;color:var(--ink-2);display:grid;gap:4px;font-size:.95rem}
+.ecvmr .bands{display:grid;gap:26px}
+.ecvmr .bands .seg{display:grid;gap:8px}
+.ecvmr .bands .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.ecvmr .bands .t{position:relative;height:30px;background:var(--paper-2)}
+.ecvmr .alt .bands .t{background:#E6E6E1}
+.ecvmr .bands .t i{position:absolute;top:0;height:30px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:600;font-style:normal;white-space:nowrap;overflow:hidden}
+.ecvmr .bands .lab{font-size:.8rem;color:var(--muted)}
+.ecvmr .bands .scale{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:.75rem;color:var(--muted)}
+.ecvmr .bands .scale div{position:relative;height:16px}
+.ecvmr .bands .scale div span{position:absolute;transform:translateX(-50%)}
+.ecvmr .bands .scale div span:last-child{transform:translateX(-100%)}
+.ecvmr .sig td:nth-child(3){color:var(--red)}
+.ecvmr .sig tr.hit td:nth-child(2){font-weight:600}
+.ecvmr details{border-top:2px solid var(--ink)}
+.ecvmr details+details{border-top:1px solid var(--rule)}
+.ecvmr summary{cursor:pointer;padding:16px 0;font-family:var(--display);font-weight:500;font-size:1.25rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.ecvmr summary::-webkit-details-marker{display:none}
+.ecvmr summary::after{content:"+";color:var(--red);font-weight:400}
+.ecvmr details[open] summary::after{content:"\2013"}
+.ecvmr details .in{padding-bottom:24px;display:grid;gap:10px;max-width:90ch}
+.ecvmr .srclist{margin:0;padding-left:22px;display:grid;gap:8px;font-size:.88rem}
+.ecvmr .srclist li{overflow-wrap:anywhere}
+.ecvmr .contact{background:var(--paper-2)}
+.ecvmr .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:end}
+@media (max-width:760px){.ecvmr .contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr .brief{background:var(--card);border-bottom:1px solid var(--rule);padding-block:clamp(40px,6vw,80px)}
+.ecvmr .brief .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.ecvmr .brief .intro{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ecvmr .brief h2{font-size:clamp(28px,3.2vw,42px)}
+.ecvmr .brief .lede b{color:var(--ink)}
+.ecvmr .ratebox{border-top:3px solid var(--red);padding-top:14px;display:grid;gap:6px;min-width:0}
+.ecvmr .ratebox .row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ecvmr .ratebox .big2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.ecvmr .ratebox .up{font-weight:600;color:var(--ink-2);font-size:15px}
+.ecvmr .ratebox svg{width:100%;height:auto;display:block}
+.ecvmr .ratebox svg text{font-family:var(--body);font-size:12px}
+.ecvmr .ratebox .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ecvmr .segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ecvmr .seg2{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ecvmr .seg2.hot{border-top-color:var(--red)}
+.ecvmr .seg2 h3{font-family:var(--display);font-weight:500;font-size:24px}
+.ecvmr .seg2 .px{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ecvmr .seg2 .px small{display:block;font-family:var(--body);font-size:13px;color:var(--muted);margin-top:4px}
+.ecvmr .seg2 .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ecvmr .seg2 .k b{color:var(--ink);letter-spacing:0;text-transform:none;font-size:14px;font-variant-numeric:tabular-nums}
+.ecvmr .sbar{position:relative;height:12px;background:var(--paper-2);margin-top:6px}
+.ecvmr .sbar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink-2)}
+.ecvmr .sbar i{position:absolute;top:0;bottom:0;display:block}
+.ecvmr .meter{display:flex;gap:4px;margin-top:6px}
+.ecvmr .meter i{flex:1;height:12px;background:var(--paper-2);display:block}
+.ecvmr .meter i.on{background:var(--ink)}
+.ecvmr .hot .meter i.on{background:var(--red)}
+.ecvmr .seg2 .say{color:var(--ink-2);font-size:15px}
+.ecvmr .seg2 .fwd{border-top:1px solid var(--rule);padding-top:12px;font-size:14px;color:var(--ink-2)}
+.ecvmr .seg2 .fwd b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ecvmr .seg2 .more{font-size:14px;font-weight:600;color:var(--red);text-decoration:none;margin-top:auto}
+.ecvmr .brief .foot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:clamp(24px,3vw,36px)}
+.ecvmr .brief .foot p{font-size:14px;color:var(--muted);max-width:70ch}
+.ecvmr .brief .go{display:flex;flex-wrap:wrap;gap:10px}
+.ecvmr .btn{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;color:var(--ink)}
+.ecvmr .btn.solid{background:var(--ink);color:var(--paper)}
+.ecvmr .btn:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:900px){.ecvmr .segs{grid-template-columns:minmax(0,1fr)}
+.ecvmr .brief .top{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr .newbadge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.ecvmr .lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:clamp(32px,4vw,48px)}
+.ecvmr .lvl>div{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ecvmr .lvl .who{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.2}
+@media (max-width:760px){.ecvmr .lvl{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.84rem;color:var(--ink-2);margin-bottom:22px}
+.ecvmr .legend span{display:inline-flex;align-items:center;gap:8px}
+.ecvmr .pol{display:grid;gap:0;margin-bottom:clamp(36px,5vw,56px)}
+.ecvmr .pol h3.grp{font-family:var(--display);font-weight:500;font-size:1.3rem;padding:18px 0 10px;border-bottom:2px solid var(--ink)}
+.ecvmr .pi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,32px);padding:18px 0;border-bottom:1px solid var(--rule)}
+.ecvmr .pi .what{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ecvmr .pi .what b{font-weight:600}
+.ecvmr .pi .cell{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:.95rem;color:var(--ink-2)}
+.ecvmr .pi .cell .label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.ecvmr .pi{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr .who-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.ecvmr .who-grid>div{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ecvmr .who-grid .net{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ecvmr .who-grid .net.dn{color:var(--red)}
+.ecvmr .who-grid .net.mx{color:var(--ink-2)}
+.ecvmr .who-grid .net.up{color:var(--ink)}
+.ecvmr .who-grid p{font-size:.92rem;color:var(--ink-2)}
+@media (max-width:1000px){.ecvmr .who-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.ecvmr .who-grid{grid-template-columns:minmax(0,1fr)}
+}
+.ecvmr footer{padding-block:28px;font-size:.8rem;color:var(--muted)}
+.ecvmr footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.ecvmr /* v1.2 (2026-12-02): running-story tracker blocks for rates,.ecvmr jobs,.ecvmr growth,.ecvmr people */
+.trk{display:flex;flex-direction:column;border-top:3px solid var(--ink);min-width:0}
+.ecvmr .trk h3{font-family:var(--display);font-weight:500;font-size:1.35rem;padding:14px 0 4px}
+.ecvmr .trk .tr{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ecvmr .trk .tr .k{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.ecvmr .trk .tr p{margin:0}
+.ecvmr .g3 .trk .tr{grid-template-columns:1fr;gap:4px}
+.ecvmr .trk .deeper{font-size:.9rem;color:var(--ink-2);padding-top:12px}
+.ecvmr .trk .deeper a{text-decoration:underline;text-underline-offset:3px}
+.ecvmr #rates .trk{margin-bottom:clamp(36px,5vw,56px)}
+@media (max-width:640px){.ecvmr .trk .tr{grid-template-columns:1fr;gap:4px}
+}
+.ecvmr .whatsnew{background:var(--card);border-bottom:1px solid var(--rule);padding-block:clamp(28px,4vw,44px)}
+.ecvmr .whatsnew .wn-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:14px}
+.ecvmr .whatsnew h2{font-size:clamp(1.3rem,2.2vw,1.7rem);max-width:none}
+.ecvmr .wn{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ecvmr .wn>li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ecvmr .wn .d{font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums}
+.ecvmr .wn li.latest .d{color:var(--red)}
+.ecvmr .wn ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.95rem;color:var(--ink-2)}
+.ecvmr .wn ul a{color:var(--red);font-weight:600;text-decoration:none;white-space:nowrap}
+.ecvmr .wn ul a:hover{text-decoration:underline}
+@media (max-width:640px){.ecvmr .wn>li{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+
+.ecvmr{--display:inherit;--body:inherit}
+</style>
+<div class="ecvmr">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Vancouver market report · December 2026 update</p>
+      <h1>The Split Market</h1>
+      <p class="dek">Vancouver's market has split by property type. Prices are still easing slowly, the Bank of Canada raised rates again on Dec. 9, and three new governments have changed the conversation far more than the rules so far.</p>
+      <p class="by">Prepared by Eric Coulombe, Real Estate Advisor · Engel &amp; Völkers Vancouver · Based on November 2026 board data · Updated Dec. 22, 2026</p>
+      <p class="by" style="margin-top:6px"><a href="https://ericcoulombe.com/market-insight.html#this-month" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Short on time? Read this month in 20 seconds, plus my sources →</a></p>
+      <p class="by" style="margin-top:-14px"><a href="#whatsnew" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Been here before? See what's new since Dec. 14 ↓</a></p>
+      <nav class="secnav" aria-label="Report sections">
+        <a href="#brief">In brief</a><a href="#verdict">Verdict</a><a href="#scorecard">Scorecard</a><a href="#split">The split</a><a href="#condos">Condos</a><a href="#rates">Rates</a><a href="#drivers">Jobs &amp; economy</a><a href="#policy">Policy reset</a><a href="#scenarios">Scenarios</a><a href="#prices">Prices</a><a href="#signposts">Signposts</a><a href="#you">For you</a>
+      </nav>
+    </div>
+    <div>
+      <svg class="ridge" viewBox="0 0 600 320" role="img" aria-label="A North Shore mountain ridgeline broken in two: the detached side is nearly flat, the apartment side drops more steeply">
+        <g stroke="#2E2E2C" stroke-width="1">
+          <line x1="0" y1="286" x2="600" y2="286"/><line x1="40" y1="298" x2="560" y2="298"/><line x1="100" y1="309" x2="500" y2="309"/>
+        </g>
+        <polyline fill="none" stroke="#FAFAF8" stroke-width="2" stroke-linejoin="round" points="0,214 34,198 62,184 88,160 112,170 138,128 162,140 190,104 214,118 238,92 262,110 284,98 298,106"/>
+        <polyline fill="none" stroke="#E8666F" stroke-width="2" stroke-linejoin="round" points="302,176 326,192 352,172 378,204 404,188 432,222 458,214 490,238 524,232 560,250 600,258"/>
+        <line x1="300" y1="30" x2="300" y2="286" stroke="#B5202C" stroke-width="3"/>
+        <text x="16" y="56" fill="#BDBDB7">Detached</text>
+        <text x="16" y="76" fill="#FAFAF8" font-weight="600">Price −0.1% in a month</text>
+        <text x="584" y="56" fill="#BDBDB7" text-anchor="end">Apartments</text>
+        <text x="584" y="76" fill="#E8666F" font-weight="600" text-anchor="end">Price −1.1% in a month</text>
+        <text x="300" y="20" fill="#BDBDB7" text-anchor="middle">November 2026 vs. October</text>
+      </svg>
+      <div class="herostats">
+        <div><b>$1,055,300</b><span>Composite benchmark, Nov. 2026</span></div>
+        <div><b>−0.6%/mo</b><span>November's price drift, about the same pace as October</span></div>
+        <div><b>2.75%</b><span>Bank of Canada rate after a second straight hike on Dec. 9</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="whatsnew" id="whatsnew">
+  <div class="wrap">
+    <div class="wn-top">
+      <h2>What's new in this update</h2>
+      <p class="note">Newest first. Each link jumps to what changed. This list starts fresh when December board data arrives in early January.</p>
+    </div>
+    <ol class="wn">
+      <li class="latest"><span class="d">Dec. 22 · this update</span><ul>
+        <li>Ottawa's extension of the foreign-buyer ban to Jan. 1, 2029 (Bill C-42) became law on Dec. 16. The exemption for new homes still has to come by regulation. <a href="#policy">Policy →</a></li>
+        <li>The 5-year bond yield dipped after the December rate hike, then climbed back to about 3.39% on Dec. 21. RBC's 5-year fixed rate edged up to 5.19% to 5.29%, from 5.14% to 5.24%, while TD trimmed its rate to 5.24%. <a href="#rates">Rates →</a></li>
+        <li>B.C.'s population has stopped shrinking. It edged up 0.1% in the third quarter and was flat over the year, even as temporary residents kept leaving. <a href="#drivers">People and rents →</a></li>
+      </ul></li>
+      <li><span class="d">Dec. 14</span><ul>
+        <li>November inflation fell to 2.4% from 3.1%, below the 2.6% expected, taking some pressure off a third rate hike. The 5-year bond yield eased to about 3.33% from 3.51%. <a href="#rates">Rates →</a></li>
+        <li>Ottawa's extension of the foreign-buyer ban to 2029 (Bill C-42) passed Parliament and awaits royal assent. The new-home exemption comes later, by regulation. <a href="#policy">Policy →</a></li>
+        <li>Burnaby council rejected a multiplex permit freeze and asked the province to loosen Bill 44's minimums now. <a href="#policy">Policy →</a></li>
+        <li>Vacancy in rented condos nearly doubled, to 2.9% from 1.5%. <a href="#drivers">People and rents →</a></li>
+        <li>Odds unchanged: 35% bear, 50% base, 15% bull. <a href="#scenarios">Scenarios →</a></li>
+      </ul></li>
+      <li><span class="d">Dec. 9</span><ul>
+        <li>The Bank of Canada raised its rate to 2.75%, its second straight hike, with no promise of more. <a href="#rates">Rates →</a></li>
+      </ul></li>
+      <li><span class="d">Dec. 2</span><ul>
+        <li>November board data: the composite benchmark fell 0.6% in the month to $1,055,300, down 5.6% in a year, and 12.4% of listings sold. <a href="#split">The split →</a></li>
+      </ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="brief" id="brief">
+  <div class="wrap">
+    <div class="top">
+      <div class="intro">
+        <p class="eyebrow">In brief · November 2026 data · Updated Dec. 22, 2026</p>
+        <h2>Fewer sales, more choice, and a second rate hike</h2>
+        <p class="lede">November was quieter again. Sales were 23% below the 10-year average for the month, the share of listings selling slipped back to 12.4%, right at the buyer's-market line, and prices eased another 0.6%. Over a year, all three home types are now down about the same, roughly 6.7%, so the split has moved from how far prices have fallen to how fast each segment is moving: detached prices barely moved but only one in ten listings sold, while townhome and condo prices fell more than 1% in the month. On Dec. 9 the Bank of Canada raised its rate again, to 2.75%, but gave no promise of more, and November inflation then fell to 2.4%, below forecasts, which takes some pressure off a third hike. <b>What you own still matters more than who governs.</b> Find your segment below.</p>
+      </div>
+      <div class="ratebox">
+        <p class="k">Bank of Canada rate</p>
+        <div class="row"><span class="big2">2.75%</span><span class="up">Since Dec. 9 · next decision Jan. 27</span></div>
+        <svg viewBox="0 0 320 96" role="img" aria-label="Bank of Canada policy rate: 2.50% until Oct. 29, 2025, cut to 2.25%, raised to 2.50% on Oct. 28, 2026 and to 2.75% on Dec. 9, 2026">
+          <line x1="0" y1="78" x2="320" y2="78" stroke="#DADAD5"/>
+          <path d="M0,44 H14 V66 H272" fill="none" stroke="#1B1B1B" stroke-width="2"/>
+          <path d="M272,66 V44 H300 V22 H320" fill="none" stroke="#B5202C" stroke-width="3"/>
+          <circle cx="300" cy="22" r="4" fill="#B5202C"/>
+          <text x="20" y="60" fill="#6E6E6A">2.25% for a year</text>
+          <text x="0" y="93" fill="#6E6E6A">Oct. 2025</text>
+          <text x="320" y="93" fill="#B5202C" text-anchor="end" font-weight="600">Dec. 9</text>
+        </svg>
+      </div>
+    </div>
+    <div class="segs">
+      <article class="seg2">
+        <h3>Detached</h3>
+        <p class="px">$1,767,800<small>Typical price · −6.7% in a year · −0.1% in November</small></p>
+        <div><p class="k">Sales vs. last year <b>−7.2%</b></p><div class="sbar" role="img" aria-label="Sales −7.2% from a year earlier"><i style="right:50%;width:18%;background:var(--ink)"></i></div></div>
+        <div><p class="k">Rate exposure <b>Low</b></p><div class="meter" role="img" aria-label="Rate exposure: Low, 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+        <p class="say">Buyers are mostly owners with equity, so prices barely moved in November. But only 9.9% of listings sold, the weakest of any segment: buyers have choice and time. Watch Bill 44 if your lot is outside the City of Vancouver.</p>
+        <p class="fwd">Next two years: <b>−6% to −14%</b>*</p>
+        <a class="more" href="#split">More on detached →</a>
+      </article>
+      <article class="seg2">
+        <h3>Townhomes</h3>
+        <p class="px">$986,000<small>Typical price · −6.8% in a year · −1.4% in November</small></p>
+        <div><p class="k">Sales vs. last year <b>+5.4%</b></p><div class="sbar" role="img" aria-label="Sales +5.4% from a year earlier"><i style="left:50%;width:13.5%;background:var(--ink)"></i></div></div>
+        <div><p class="k">Rate exposure <b>Medium</b></p><div class="meter" role="img" aria-label="Rate exposure: Medium, 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        <p class="say">Family buyers who often stretch to qualify. The only segment with more sales than a year ago, yet prices fell fastest in November. The higher $1.5 million insured-mortgage cap, if it passes, lands right here.</p>
+        <p class="fwd">Next two years: <b>−5% to −12%</b>*</p>
+        <a class="more" href="#split">More on townhomes →</a>
+      </article>
+      <article class="seg2 hot">
+        <h3>Condos</h3>
+        <p class="px">$663,600<small>Typical price · −6.7% in a year · −1.1% in November</small></p>
+        <div><p class="k">Sales vs. last year <b>−9.2%</b></p><div class="sbar" role="img" aria-label="Sales −9.2% from a year earlier"><i style="right:50%;width:23%;background:var(--red)"></i></div></div>
+        <div><p class="k">Rate exposure <b>High</b></p><div class="meter" role="img" aria-label="Rate exposure: High, 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        <p class="say">First-time buyers now set prices at the edge of what they can borrow, so the December hike lands here first. Sales fell most of any segment. A city tax on unsold new units is now under study, with a staff report due in early 2027.</p>
+        <p class="fwd">Next two years: <b>−10% to −18%</b>*</p>
+        <a class="more" href="#condos">More on condos →</a>
+      </article>
+    </div>
+    <div class="foot">
+      <p>Most likely path for the whole market: a slow grind, then a floor, probably late 2027 to 2028. *Our ranges, after inflation. Rate exposure is our read of how sensitive each segment's buyers are to borrowing costs.</p>
+      <div class="go"><a class="btn solid" href="#verdict">Read the full report ↓</a><a class="btn" href="#policy">The policy reset</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="verdict">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The verdict</p>
+      <h2>The split is moving from price to pace. Rates are the next test.</h2>
+      <p class="lede">Since spring 2026, our view has been that Vancouver is a split market: no crash, no boom, and very different outcomes by property type. November refined that view. Over a year, detached, townhome and condo prices are now all down about 6.7%, so the gap in how far each has fallen has closed. The split now shows in how each segment trades. Detached prices barely moved in the month, but only one in ten listings sold. Townhomes were the only segment with more sales than a year ago, yet their prices fell fastest. Condos, where buyers borrow closest to their limit, are the most exposed to the Dec. 9 rate hike. The October elections changed direction more than law, and for the next year the Bank of Canada and the job market will matter more to prices than any of it.</p>
+    </div>
+    <div class="grid g4">
+      <div class="topline"><p class="label">1 · The destination barely moved</p><p>Our long-run price ranges are close to where we set them in spring. Prices have simply travelled part of the way there.</p></div>
+      <div class="topline"><p class="label">2 · The odds are unchanged</p><p>Deeper correction 35%, slow grind 50%, recovery 15%. A stronger economy and a second rate hike pull in opposite directions, and the policy changes mostly cancel out.</p></div>
+      <div class="topline r"><p class="label">3 · Investors no longer price condos</p><p>At today's rates a typical rented condo still earns less than a government bond. End users set the price.</p></div>
+      <div class="topline"><p class="label">4 · Rates are the fast clock, policy the slow one</p><p>The Dec. 9 hike bites first in condos. Nothing in housing law has been repealed yet; expect those changes through 2027, at the margins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="changed">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">What's changed since spring</p><h2>Same thesis. Here is what has moved.</h2><p class="lede">A running record, so you can see the direction of travel, not just this month's snapshot.</p></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Factor</th><th>Spring 2026</th><th>Previous reading</th><th>Now (Dec. 22; prices from November board data)</th></tr></thead>
+        <tbody>
+          <tr><td>Bank of Canada rate</td><td>2.25%, cuts possible</td><td>2.50%; about 84% odds of 2.75% on Dec. 9</td><td class="now">2.75% after a second straight hike on Dec. 9; next decision Jan. 27</td></tr>
+          <tr><td>Inflation</td><td>Near target</td><td>3.1% in October; core near 2%</td><td class="now">2.4% in November, below the 2.6% expected, as gasoline prices fell; core measures 1.7% to 2.0%; B.C. 1.8%</td></tr>
+          <tr><td>Big-bank 5-year fixed mortgage</td><td>About 4.5%</td><td>About 5.1% to 5.2% (Dec. 1)</td><td class="now">Up slightly at RBC, to 5.19% to 5.29% (Dec. 21) from 5.14% to 5.24%; best discounted rates about 4.3%</td></tr>
+          <tr><td>5-year Government of Canada bond</td><td>About 2.8% (January)</td><td>About 3.33% (Dec. 11)</td><td class="now">About 3.39% (Dec. 21), up slightly but still below its late-September peak near 3.7%</td></tr>
+          <tr><td>Metro Vancouver composite benchmark</td><td class="n">$1.098M</td><td class="n">$1,068,600 (Oct.)</td><td class="n now">$1,055,300 (Nov.)</td></tr>
+          <tr><td>Composite price, year over year</td><td class="n">−6.9%</td><td class="n">−5.2% (Oct.)</td><td class="n neg now">−5.6% (Nov.)</td></tr>
+          <tr><td>Share of listings selling</td><td class="n">Not tracked</td><td class="n">13.4% (Oct.)</td><td class="n now">12.4% (Nov.; detached 9.9%)</td></tr>
+          <tr><td>Apartment sales, year over year</td><td class="n">−10.7%</td><td class="n neg">−16.7% (Oct.)</td><td class="n neg now">−9.2% (Nov.)</td></tr>
+          <tr><td>Vancouver unemployment</td><td>Not tracked</td><td>6.7% in October</td><td class="now">6.7% in November, unchanged; B.C. 5.9%, Canada 6.4%</td></tr>
+          <tr><td>Economy</td><td>Recession worries</td><td>B.C. growing faster than Canada; U.S. trade talks resuming</td><td class="now">Growth revised to 2.4% over the first three quarters; the Bank expects a slower fourth quarter as new U.S. tariffs bite</td></tr>
+          <tr><td>Asking rents</td><td>Falling</td><td>Up 0.6% on a year in October, the first annual rise in nearly three years</td><td class="now">Slipped back in November (apartments and condos −0.3% on a year); CMHC vacancy 3.6%</td></tr>
+          <tr><td>Provincial government</td><td>NDP</td><td>Mandate letters out (Nov. 24)</td><td class="now">Unchanged; first housing bills expected spring 2027</td></tr>
+          <tr><td>Vancouver city council</td><td>ABC majority</td><td>Empty Homes Tax and unsold-unit tax motion pending</td><td class="now">Empty Homes Tax increase sent to staff Dec. 2, report early 2027; Renters' Office plan also requested</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:16px">Last month the annual decline narrowed; this month it widened again, from 5.2% to 5.6%, because prices fell faster than they did a year ago. The month-to-month drift is the steadier signal: −0.7% in October and −0.6% in November.</p>
+  </div>
+</section>
+
+<section id="scorecard">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Checking our spring calls</p><h2>Three held. One is half right. One missed.</h2><p class="lede">Earlier this year we made five calls about where the market was heading. Here is how each has held up with November's numbers in. Updating a forecast when the facts change is the point of having one.</p></div>
+    <div class="grid g3">
+      <div class="stack-y"><span><span class="chip held">Held</span></span><h3>Condos would stay weakest</h3><p class="sub">Apartment sales are down 9.2% from last November, the steepest drop of any segment, and apartment prices fell another 1.1% in the month. Townhome prices fell slightly faster in November, so condos no longer have that title to themselves.</p></div>
+      <div class="stack-y"><span><span class="chip held">Held</span></span><h3>No crash</h3><p class="sub">Prices are drifting, not breaking. The composite fell 0.6% in November, about the same pace as October.</p></div>
+      <div class="stack-y"><span><span class="chip held">Held, harder than expected</span></span><h3>The replacement-cost floor would show up as a supply shutdown</h3><p class="sub">It has. No concrete condo tower has launched presales in Metro Vancouver this year.</p></div>
+      <div class="stack-y"><span><span class="chip sig">Half right</span></span><h3>Detached would stabilise first</h3><p class="sub">Detached prices were nearly flat in November (−0.1%), the steadiest of any segment. But sales are down 7.2% on a year and only 9.9% of listings sold. Prices are holding because owners can wait, not because buyers are back.</p></div>
+      <div class="stack-y"><span><span class="chip miss">Missed</span></span><h3>Rates would be a tailwind</h3><p class="sub">They turned into a headwind: two hikes since October, to 2.75%. The question now is whether the Bank stops here or goes to 3%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="split">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">The split, in one chart</p><h2>Same annual decline, very different speeds</h2><p class="lede">Detached and townhome buyers are mostly end users with equity. Condo buyers are first-timers and, until recently, investors. They face different rates and different floors. Over a year their prices have now fallen by about the same amount, but in November they traded very differently.</p></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="stack-y">
+        <p class="label">November sales vs. a year earlier</p>
+        <div class="div">
+          <div class="row"><span class="lab">Detached</span><div class="t"><i style="right:50%;width:18%;background:var(--ink)"></i></div><span class="v">−7.2%</span></div>
+          <div class="row"><span class="lab">Townhome</span><div class="t"><i style="left:50%;width:13.5%;background:var(--ink)"></i></div><span class="v">+5.4%</span></div>
+          <div class="row"><span class="lab">Apartment</span><div class="t"><i style="right:50%;width:23%;background:var(--red)"></i></div><span class="v red">−9.2%</span></div>
+          <div class="row"><span class="lab"><b>All homes</b></span><div class="t"><i style="right:50%;width:14.25%;background:var(--bar-2)"></i></div><span class="v">−5.7%</span></div>
+        </div>
+        <div class="axis"><span></span><div><span>−20%</span><span>0</span><span>+20%</span></div><span></span></div>
+        <p class="note">Total sales, 1,741, were 23.4% below the 10-year November average. Active listings, 14,639, were 25.4% above it. New listings, 3,627, were close to normal for the month and 1.3% below last November. Rennie expects 2026 to finish as the slowest year for sales in its data, which go back to 2005.</p>
+      </div>
+      <div class="stack-y">
+        <p class="label">Benchmark prices, November 2026</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Segment</th><th class="n">Benchmark</th><th class="n">vs. year</th><th class="n">vs. Oct.</th><th class="n">Listings selling</th></tr></thead>
+            <tbody>
+              <tr class="key"><td>Composite</td><td class="n">$1,055,300</td><td class="n neg">−5.6%</td><td class="n neg">−0.6%</td><td class="n">12.4%</td></tr>
+              <tr><td>Detached</td><td class="n">$1,767,800</td><td class="n neg">−6.7%</td><td class="n neg">−0.1%</td><td class="n neg">9.9%</td></tr>
+              <tr><td>Townhome</td><td class="n">$986,000</td><td class="n neg">−6.8%</td><td class="n neg">−1.4%</td><td class="n">13.5%</td></tr>
+              <tr><td>Apartment</td><td class="n">$663,600</td><td class="n neg">−6.7%</td><td class="n neg">−1.1%</td><td class="n">14.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">GVR reads a share below about 12% of listings selling, sustained, as downward pressure on prices, and above 20% as upward pressure. The overall share slipped from 13.4% in October to 12.4%. Detached, at 9.9%, is now clearly on the buyer's side. The composite is about 16% below its April 2022 peak of $1,252,800.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:clamp(36px,5vw,56px)">
+      <div class="topline"><p class="label">Detached · patient sellers, choosy buyers</p><p class="sub">Sales fell 7.2% from last November and only 9.9% of listings sold, the weakest share of any segment. Prices barely moved (−0.1%) because owners with equity can wait. If that share stays below 10%, expect prices to give more in 2027.</p></div>
+      <div class="topline"><p class="label">Townhomes · more buyers, softer prices</p><p class="sub">Bought for life stage, not yield. The only segment with more sales than a year ago (+5.4%), yet prices fell 1.4% in the month, the most of any segment. Buyers are active but negotiating hard. Almost none are being built for sale, and many buyers stretch to qualify, so rates matter here.</p></div>
+      <div class="topline r"><p class="label">Condos · every pressure at once</p><p class="sub">Higher rates, soft rents, record unsold new inventory and almost no investor demand. Down another 1.1% in November and about 14% below the October 2023 peak. Apartments are about half of all sales, so this segment drives the whole market's numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="view">
+  <div class="wrap">
+    <div class="tag"><p class="eyebrow">Coulombe View</p><p class="num">01</p></div>
+    <div class="body">
+      <blockquote>Detached and investor condos are no longer moving through the same market cycle. They are priced by different buyers, under different financing conditions, with different floors.</blockquote>
+      <p>November made the point in a new way. Over a year, every segment is now down about the same, but they got there differently: detached prices are holding while buyers walk past most listings, and condos are giving way month after month. Applying one verdict to every property still gets it wrong twice: too bearish on land-rich homes, too forgiving on yield-dependent condos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="anchors">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">The framework</p><h2>Four valuation anchors, one question each</h2><p class="lede">No single measure tells the whole story. Use all four, then decide which one matters most for the property in front of you.</p></div>
+    <div class="grid g4">
+      <div class="topline"><p class="label">Income</p><p class="sub">How many years of household income a typical home costs.</p></div>
+      <div class="topline"><p class="label">Price-to-rent</p><p class="sub">Whether rent supports the price, or only the hope of future gains.</p></div>
+      <div class="topline"><p class="label">Replacement cost</p><p class="sub">What it costs to build new. When resale falls below it, building stops.</p></div>
+      <div class="topline"><p class="label">Peer cities</p><p class="sub">How other expensive global cities have behaved in the same conditions.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:clamp(40px,6vw,72px);align-items:center">
+      <div class="stack-y">
+        <p class="eyebrow">Anchor 1 · Income</p>
+        <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap"><span class="big">10.8×</span><span class="mid" style="color:var(--muted)">→ about 10×</span></div>
+        <p class="sub" style="max-width:52ch">Demographia's 2026 survey puts Vancouver's median multiple at 10.8, ranked 92nd of 96 markets. Anything above 5.0 is "severely unaffordable." Our rough update, with prices about 5% lower and incomes about 3% higher since the survey period, puts it near 10 today. Improving, slowly.</p>
+      </div>
+      <div class="panel stack-y">
+        <p class="label">What income tells us, and what it doesn't</p>
+        <p class="sub"><b>Still far from normal.</b> Local wages alone don't carry these prices. Equity, family help and very high incomes do much of the work.</p>
+        <p class="sub"><b>Poor at timing.</b> Vancouver has looked stretched on this measure for more than a decade. It tells you how far the market is from normal, not when or whether it gets there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view">
+  <div class="wrap">
+    <div class="tag"><p class="eyebrow">Coulombe View</p><p class="num">02</p></div>
+    <div class="body">
+      <blockquote>Vancouver has not been a local-income market for years. Income caps optimism, but it does not hand you a crash target.</blockquote>
+      <p>Bulls use the long run of unaffordability to dismiss income entirely. Bears treat the same number as if it must force an immediate return to normal. The move from 11.8 to roughly 10 came through a slow grind, not a break, and that is how the rest is likely to come too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="condos">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Anchor 2 · Price-to-rent</p><h2>A government bond still out-earns the typical rented condo</h2><p class="lede">Rents look close to a bottom. Vancouver's average asking rent rose on a year in October for the first time in nearly three years, then slipped back in November as new rental supply kept arriving. That gives landlords little help. It does not fix the investment math, because the problem is the price and the cost of borrowing.</p></div>
+    <div class="grid g4" style="margin-bottom:clamp(36px,5vw,56px)">
+      <div class="topline"><span class="mid">$2,700</span><p class="note">Average asking rent, all units (Rentals.ca, Nov.)</p></div>
+      <div class="topline"><span class="mid">−0.3%</span><p class="note">Apartments and condos on a year, after October's first rise in nearly three years; one-bedrooms −2.9%</p></div>
+      <div class="topline"><span class="mid">3.6%</span><p class="note">Purpose-built vacancy (CMHC, 2026 survey), close to 2025's 3.7%, the highest since 1988</p></div>
+      <div class="topline"><span class="mid">2.2%</span><p class="note">B.C.'s allowable rent increase for 2027, down from 2.3%</p></div>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="stack-y">
+        <p class="label">Yields vs. the cost of money</p>
+        <div class="hb">
+          <div class="row"><span>Big-bank 5-yr fixed</span><div class="t"><i style="width:86.5%;background:var(--ink)"></i></div><span class="v">5.19%</span></div>
+          <div class="row"><span>Condo gross yield</span><div class="t"><i style="width:78.33%;background:var(--bar-2)"></i></div><span class="v">4.7%</span></div>
+          <div class="row"><span>5-yr Government of Canada bond</span><div class="t"><i style="width:56.5%;background:var(--ink-2)"></i></div><span class="v">3.39%</span></div>
+          <div class="row"><span><b>Condo net yield</b></span><div class="t"><i style="width:46.5%;background:var(--red)"></i></div><span class="v red">2.8%</span></div>
+        </div>
+        <p class="note">The bond pays more, with no tenant, strata or vacancy. At one of the region's largest presale marketers, investors were about half of buyers from 2020 to 2023. By early 2025 they were 7%.</p>
+      </div>
+      <div class="stack-y">
+        <p class="label">One benchmark condo, rented out, each month</p>
+        <div class="wf">
+          <div class="row"><span>Rent</span><div class="t"><i style="left:35.29%;width:50.98%;background:var(--ink)"></i></div><span class="v">$2,600</span></div>
+          <div class="row"><span>Operating costs</span><div class="t"><i style="left:65.53%;width:20.75%;background:var(--bar-2)"></i></div><span class="v">−$1,058</span></div>
+          <div class="row"><span>Net operating income</span><div class="t"><i style="left:35.29%;width:30.24%;background:var(--ink-2)"></i></div><span class="v">$1,542</span></div>
+          <div class="row"><span>Mortgage payment</span><div class="t"><i style="left:3.86%;width:61.67%;background:var(--bar-2)"></i></div><span class="v">−$3,145</span></div>
+          <div class="row"><span><b>Monthly shortfall</b></span><div class="t"><i style="left:3.86%;width:31.43%;background:var(--red)"></i></div><span class="v red">−$1,603</span></div>
+        </div>
+        <p class="note">Illustration, not every unit: $663,600 apartment benchmark, 20% down, 5.19% over 25 years (RBC's rate on Dec. 21, up from 5.14%); costs cover strata, tax, insurance, upkeep, 4% vacancy and 8% management. To break even, the unit would need to sell for roughly half its price, or rent for about 70% more.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:clamp(36px,5vw,56px)"><p><b>So who sets condo prices now?</b> End users: first-time buyers and downsizers. Their limit isn't yield. It's what the bank will lend them. That is why the condo floor depends so heavily on interest rates and the mortgage stress test, and why the policy changes below matter less to condo prices than the Bank of Canada does.</p></div>
+  </div>
+</section>
+
+<section class="view">
+  <div class="wrap">
+    <div class="tag"><p class="eyebrow">Coulombe View</p><p class="num">03</p></div>
+    <div class="body">
+      <blockquote>If your investment case requires the next buyer to accept a worse yield than you did, you are not valuing the asset. You are valuing momentum.</blockquote>
+      <p>That worked when borrowing was cheap and rents climbed every year. Today a government bond still out-earns the typical rented condo. Rents turning up helps, but not by enough. Until lower prices, lower rates or meaningfully higher rents change that, the investor buyer isn't coming back, and condos have to clear at end-user prices.</p>
+    </div>
+  </div>
+</section>
+
+<section id="supply">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Anchor 3 · Replacement cost</p><h2>The floor is working: building has nearly stopped</h2><p class="lede">When resale prices fall close to the cost of building new, projects stop. We flagged this floor in spring. It is now happening at a scale not seen in modern times.</p></div>
+    <div class="cliff">
+      <div class="row">
+        <div class="cap"><span>Metro Vancouver condo presales, typical quarter (10-yr average)</span><b>~4,000</b></div>
+        <div class="t"><i style="width:100%;background:var(--ink)"></i></div>
+      </div>
+      <div class="row">
+        <div class="cap"><span>Condo presales, Q2 2026</span><b class="red">62</b></div>
+        <div class="t"><i style="width:1.55%;min-width:4px;background:var(--red)"></i></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Drawn to scale. Presale figures as cited by Wesgroup's Beau Jarvis.</p>
+    <div class="grid g3" style="margin-top:clamp(36px,5vw,56px)">
+      <div class="topline r"><span class="big">0</span><p class="sub">Concrete condo towers launched for presale in Metro Vancouver this year (Rennie, Fall 2026).</p></div>
+      <div class="topline"><span class="big">14,000+</span><p class="sub">New condos unsold at the end of June, across every stage from presale to completed. Only 1,340 sold in the first half, a record low (Rennie).</p></div>
+      <div class="topline"><span class="big">4,376</span><p class="sub">Completed, unsold new condos in May, a record and up 76% in a year (CMHC).</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:clamp(40px,6vw,72px);align-items:start">
+      <div class="stack-y">
+        <p class="label">What it costs to build, per sq. ft.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Construction type</th><th class="n">Hard cost</th><th class="n">All-in delivered</th></tr></thead>
+            <tbody>
+              <tr><td>Concrete high-rise</td><td class="n">$360–$455</td><td class="n">~$700–$950</td></tr>
+              <tr><td>Six-storey wood-frame</td><td class="n">$275–$365</td><td class="n">~$550–$750</td></tr>
+              <tr><td>Low-rise ground-oriented</td><td class="n">$225–$310</td><td class="n">~$450–$650</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Based on Altus Group 2026 cost benchmarks. All-in includes land, fees and charges, financing and builder margin. The new provincial government has promised to cut "unnecessary" charges and overhaul the energy code, which could trim these numbers at the edges over time. Some lenders report appraisals on completing presales coming in 10% to 30% below contract.</p>
+      </div>
+      <div class="stack-y">
+        <p class="label">Two stories on two clocks</p>
+        <div class="panel stack-y">
+          <p><b>2026–2027: the glut.</b> <span class="sub">Thousands of finished, unsold condos compete with resale right now. Builders are offering incentives quietly rather than cutting list prices. The NDP's proposed tax on unsold condos died with the election, which takes away one push toward faster discounting.</span></p>
+          <p><b>2029–2030: the gap.</b> <span class="sub">Condos take three to four years from presale to completion. Almost nothing sold in 2026 means very few new units arriving later. CMHC now projects Vancouver's yearly condo completions will be about 37% below their recent peak by 2031, and warns that today's slowdown could become tomorrow's shortage. Some analysts think even that is too optimistic, because the presale model has effectively stopped.</span></p>
+          <p><b>The industry wants a backstop.</b> <span class="sub">A coalition of the big five banks and major developers is asking Ottawa to have CMHC partially guarantee construction loans on condo projects that can't reach their presale targets. Buyers won't carry the presale risk today and lenders won't either. If taxpayers did, some towers would restart. It is a proposal, not policy.</span></p>
+          <p class="sub">What it doesn't mean: that prices must rise soon. The shortage is a 2029 story.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="peers">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Anchor 4 · Peer cities</p><h2>Vancouver and Toronto led the world's price declines this year</h2><p class="lede">UBS's 2026 Global Real Estate Bubble Index puts both cities at moderate risk. After inflation, each fell roughly 10% over the past year, the steepest drops among the 23 cities tracked. Cities flagged as high-risk in 2021, Vancouver included, have since averaged real drawdowns of nearly 20% from their peaks. Nationally, BMO estimates Canadian home prices are about 20% lower than five years ago after inflation, the steepest five-year real decline in its data going back to the early 1980s.</p></div>
+    <div class="grid g4">
+      <div class="topline"><p class="label">Sydney</p><p class="sub">A constrained coastal city can stay extremely unaffordable for years.</p></div>
+      <div class="topline"><p class="label">Toronto</p><p class="sub">Our closest comparison: a similar real decline as condo investors left.</p></div>
+      <div class="topline"><p class="label">Auckland</p><p class="sub">Real resets happen when rates rise and investors pull back at once.</p></div>
+      <div class="topline"><p class="label">Seattle</p><p class="sub">What an expensive city looks like when local incomes do more of the work.</p></div>
+    </div>
+    <div class="panel" style="margin-top:clamp(36px,5vw,56px)">
+      <p class="label" style="margin-bottom:12px">Where the four anchors point now</p>
+      <div class="grid g4">
+        <p class="sub"><b style="color:var(--ink)">Income:</b> still stretched, slowly improving.</p>
+        <p class="sub"><b style="color:var(--ink)">Rent:</b> turning up, but no help to investors yet.</p>
+        <p class="sub"><b style="color:var(--ink)">Replacement cost:</b> the floor is real and already working.</p>
+        <p class="sub"><b style="color:var(--ink)">Peer cities:</b> corrections like this tend to be long, not sharp.</p>
+      </div>
+      <p style="margin-top:16px">Together: a market that is hard to break, but still has further to adjust, slowly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view">
+  <div class="wrap">
+    <div class="tag"><p class="eyebrow">Coulombe View</p><p class="num">04</p></div>
+    <div class="body">
+      <blockquote>The better question isn't "is it overvalued?" It is: overvalued against which anchor, and how much does that anchor matter for this property?</blockquote>
+      <p>Ask the income question of a detached home and you can end up too bearish. Ask the replacement-cost question of an investor condo and you can end up too bullish. Match the anchor to the buyer who will actually set the next price.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Rates · the running story</p><h2>From tailwind to headwind: a second hike, and no promise of more.</h2></div>
+    <div class="trk">
+      <div class="tr"><p class="k">Where it's been</p><p>The Bank of Canada cut to 2.25% in October 2025 and held there for a year. It raised to 2.50% on Oct. 28, 2026, its first hike since 2023, and to 2.75% on Dec. 9. The 5-year bond yield, which sets fixed mortgage rates, climbed from about 2.8% in January to a peak near 3.7% in late September, dipped to about 3.26% in mid-December, and was back to about 3.39% on Dec. 21.</p></div>
+      <div class="tr"><p class="k">Why</p><p>Energy. The conflict with Iran pushed fuel prices sharply higher from March, and headline inflation sat around 3% from late summer through October (3.1%). It then fell to 2.4% in November as gasoline prices dropped. Core measures stayed near 2% (1.7% to 2.0% in November), so the Bank's worry is that high costs spread into everything else. The economy then held up better than expected: revised figures show 2.4% growth over the first three quarters, which the Bank reads as less slack than it thought. "Inflation is too high," Governor Tiff Macklem said on Dec. 9.</p></div>
+      <div class="tr"><p class="k">Where it's heading</p><p>The Bank made no promise of more. It said the hike removes the stimulus it added at the start of the trade conflict, and that next steps depend on incoming data. Before the latest inflation data, markets priced at least two more hikes by the end of 2027. BCREA expects one more, to 3%, in early 2027 and then a pause; RBC's economists expect two more; TD Securities expects the Bank to hold at 2.75% through 2028. November inflation came in at 2.4%, below the 2.6% economists expected, which takes some pressure off the Bank. The next decision is Jan. 27, with a new Monetary Policy Report. Bond markets had priced in this hike, so fixed rates may not move much. Variable rates and lines of credit rose right away: the big banks raised prime to 4.95% from 4.70% on Dec. 10.</p></div>
+      <div class="tr"><p class="k">What it means here</p><p>Higher rates hit the buyers who borrow closest to their limit, which today means condo and townhome buyers, and owners renewing 2021 mortgages. Detached owners with large equity are the most cushioned. Two hikes in six weeks extend the slow grind rather than break the market. One more would take the rate to 3%, the line on our bear signpost.</p></div>
+      <p class="deeper">Go deeper: <a href="https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/" target="_blank" rel="noopener">Bank of Canada rate and decision dates</a> · <a href="https://www.bcrea.bc.ca/economics/mortgage-rate-forecast/" target="_blank" rel="noopener">BCREA mortgage rate forecast</a> · <a href="https://www.bankofcanada.ca/publications/mpr/" target="_blank" rel="noopener">Bank of Canada Monetary Policy Report</a></p>
+    </div>
+    <div class="grid g3">
+      <div class="topline"><p class="label">Bank of Canada rate</p><span class="mid">2.75%</span><p class="note">Since the Dec. 9 hike, the second in a row. Next decision Jan. 27. The big banks raised prime to 4.95% from 4.70% on Dec. 10.</p></div>
+      <div class="topline"><p class="label">5-year bond yield</p><span class="mid">~3.39%</span><p class="note">Dec. 21. Down from a peak near 3.7% in late September; up from about 2.8% in January.</p></div>
+      <div class="topline r"><p class="label">Big-bank 5-year fixed</p><span class="mid">~5.2%</span><p class="note">5.19% to 5.29% at RBC on Dec. 21, up from 5.14% to 5.24%. The best discounted rates are lower, about 4.3%.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:clamp(40px,6vw,72px);align-items:start">
+      <div class="stack-y">
+        <p class="label">Buying power fell as far as prices did (index, start = 100)</p>
+        <div class="pair">
+          <div><b>100</b><i style="height:85%;background:var(--bar-2)"></i></div>
+          <div><b>84</b><i style="height:71.4%;background:var(--red)"></i></div>
+          <div style="flex:.4"></div>
+          <div><b>100</b><i style="height:85%;background:var(--bar-2)"></i></div>
+          <div><b>84</b><i style="height:71.4%;background:var(--ink)"></i></div>
+        </div>
+        <div class="pairx"><span>Max purchase, 2021<br>~$930K</span><span>Max purchase, today<br>~$780K</span><span style="flex:.4"></span><span>Composite peak<br>Apr. 2022</span><span>Composite<br>Nov. 2026</span></div>
+        <p class="note">Illustrative household: $150,000 income, 20% down, 25-year mortgage, qualified at the higher of 5.25% or the contract rate plus 2%. A quarter-point rise trims that by roughly 2%; a half-point rise would cut the maximum to about $744,000. That match is not a coincidence.</p>
+      </div>
+      <div class="stack-y">
+        <p class="label">Who feels it most</p>
+        <div class="topline r"><p><b>First-time condo buyers.</b> <span class="sub">They now set condo prices, at the edge of what they can qualify for. Every increase lowers what they can pay.</span></p></div>
+        <div class="topline"><p><b>Presale buyers completing now.</b> <span class="sub">Many signed at 2022–2024 prices. A low appraisal means covering the gap in cash.</span></p></div>
+        <div class="topline"><p><b>Owners renewing 2021 mortgages.</b> <span class="sub">Many renew at more than twice the rate. Most can manage, but the strain is showing: Equifax reports B.C. mortgage delinquencies up by about a third in a year, and court-ordered sales in Metro Vancouver are at multi-year highs. Delinquencies lag the market, so expect more through 2027.</span></p></div>
+        <p class="note">Detached buyers with large equity are the most cushioned, one reason detached prices have eased slowest month to month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="drivers">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Jobs and the economy · the running story</p><h2>A sturdier economy than expected, a softer job market, and trade back on the table</h2><p class="lede">Three forces outside the housing market set the pace inside it. Each one below shows where it has been, why, where it is heading and what it means for Vancouver homes. We carry these forward every update.</p></div>
+    <div class="grid g3" style="align-items:start">
+      <div class="trk">
+        <h3>Jobs</h3>
+        <div class="tr"><p class="k">Where it's been</p><p>Vancouver's unemployment rate held at 6.7% in November (three-month average), the same as October and up from 6.5% in September. B.C. did better: its rate fell to 5.9% from 6.3%, with about 14,000 jobs added. Canada's rate fell to 6.4% from 6.7% as 24,000 jobs were added.</p></div>
+        <div class="tr"><p class="k">Why</p><p>U.S. tariffs on lumber, steel and aluminum, high fuel costs, and fewer newcomers as temporary residents leave.</p></div>
+        <div class="tr"><p class="k">Where it's heading</p><p>The Bank of Canada counted November's job gains as part of a sturdier economy. Most economists still expect slower hiring into early 2027 as tariffs and fuel costs weigh on business. December figures land Jan. 8.</p></div>
+        <div class="tr"><p class="k">What it means here</p><p>Job worries hit first-time buyers first, so condos feel it soonest. Vancouver is lagging the province right now, so local buyers aren't getting the lift the B.C. number suggests. Our bear signpost is Vancouver unemployment above 7.5%.</p></div>
+        <p class="deeper">Go deeper: <a href="https://stats.crea.ca/board/vanc-employment-trends/" target="_blank" rel="noopener">Vancouver employment trends (CREA)</a> · <a href="https://www.workbc.ca/labour-market-information" target="_blank" rel="noopener">WorkBC monthly update</a></p>
+      </div>
+      <div class="trk">
+        <h3>Growth and trade</h3>
+        <div class="tr"><p class="k">Where it's been</p><p>Canada's economy grew at a 2.2% annual pace in the third quarter, and revised figures put growth at 2.4% over the first three quarters, after talk of recession in the spring. B.C. is growing faster than Canada: about 2.1% on a year in September by BCREA's estimate, against 1.3% nationally, with the Lower Mainland recovering.</p></div>
+        <div class="tr"><p class="k">Why</p><p>Government spending did much of the lifting, and higher oil prices raise Canada's export income even as they squeeze households. Business investment in equipment slipped, a sign companies are cautious.</p></div>
+        <div class="tr"><p class="k">Where it's heading</p><p>Slower for now: the Bank of Canada expects new U.S. tariffs to slow growth in the fourth quarter, with a pickup early next year. Trade is the swing factor: talks with Washington resume this month, the 50% tariffs imposed in August still apply to about US$20 billion of Canadian goods, and the U.S. has threatened higher auto tariffs from Jan. 1.</p></div>
+        <div class="tr"><p class="k">What it means here</p><p>A deal would lift confidence and ease pressure on B.C.'s resource and manufacturing jobs. Escalation would do the opposite. Either way, a stronger economy also means the Bank of Canada can keep rates higher.</p></div>
+        <p class="deeper">Go deeper: <a href="https://www.bcrea.bc.ca/infogram-nowcast/" target="_blank" rel="noopener">BCREA Nowcast</a> · <a href="https://www.blakes.com/insights/us-canada-tariffs-timeline-of-key-dates-and-documents/" target="_blank" rel="noopener">U.S.–Canada tariff timeline (Blakes)</a></p>
+      </div>
+      <div class="trk">
+        <h3>People and rents</h3>
+        <div class="tr"><p class="k">Where it's been</p><p>B.C.'s population fell about 0.7% in 2025, its first annual drop on record, and slipped again early in 2026. It has since steadied: up 0.1% in the third quarter, to 5.72 million on Oct. 1, and almost unchanged from a year earlier. Temporary residents are still leaving (down 3.0% in the quarter), but permanent immigration and a net gain of about 6,000 people from other provinces made up the difference. Asking rents fell for almost three years, rose 0.6% on a year in October, then slipped back in November: apartments and condos averaged $2,685, down 0.3% (Rentals.ca). CMHC's 2026 survey puts purpose-built vacancy at 3.6%, with two-bedroom rents up 1.8% to $2,419. Vacancy in rented condos nearly doubled, to 2.9% from 1.5%, as more condos entered the rental pool than in over a decade.</p></div>
+        <div class="tr"><p class="k">Why</p><p>Federal caps on temporary residents, plus a wave of new purpose-built rentals. Rental is now about 60% of Vancouver housing starts, up from under 20% in 2016.</p></div>
+        <div class="tr"><p class="k">Where it's heading</p><p>Rents look close to a bottom, not yet a turn. More than 5,500 purpose-built rentals opened in Metro Vancouver this year, about double the year before, and CMHC expects vacancy to stay high for the next few years.</p></div>
+        <div class="tr"><p class="k">What it means here</p><p>A flat population and more rental supply keep investor returns on condos thin. Owners who can't sell are renting instead, which adds competition for every condo landlord. A real recovery in rents is one of our bull signposts.</p></div>
+        <p class="deeper">Go deeper: <a href="https://rentals.ca/national-rent-report" target="_blank" rel="noopener">National Rent Report</a> · <a href="https://www2.gov.bc.ca/gov/content/data/statistics/people-population-community/population" target="_blank" rel="noopener">BC Stats population</a></p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:clamp(36px,5vw,56px)"><p><b>Confidence, in one line:</b> November sales were 23% below the 10-year average for the month, and Rennie expects 2026 to finish as the slowest year for sales in its data back to 2005. Buyers are waiting on rates and jobs, not on politics. The provincial, federal and city changes have their own section, with what is confirmed and who each one touches. <a href="#policy">Go to the policy reset →</a></p></div>
+  </div>
+</section>
+
+<section id="policy">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Policy reset · after the October elections <span class="newbadge">New</span></p>
+      <h2>Three new governments. Almost nothing has changed in law yet.</h2>
+      <p class="lede">B.C. elected a Conservative majority on Oct. 24, Vancouver elected a new mayor and council on Oct. 17, and Ottawa tabled its budget on Nov. 5. Each points housing policy in a new direction. Very little of it is law today, and the parts most likely to happen will work slowly and at the margins. Below, we separate what is in force, what has been formally announced, and what is only signalled or proposed, along with who each one touches and our read on the effect.</p>
+    </div>
+    <div class="lvl">
+      <div><p class="label">Province</p><p class="who">Premier Lorne Doerkson</p><p class="sub">Conservative majority, 64 of 93 seats. Sworn in Nov. 20. Housing now sits inside a combined Ministry of Local Government, Housing, Sport and Culture under Minister Cathie Ounsted, with Zeeshan Wahla as minister of state for housing.</p></div>
+      <div><p class="label">City of Vancouver</p><p class="who">Mayor Pete Fry</p><p class="sub">Green Party mayor. No party holds a council majority, and the first motions came from Green, COPE and OneCity members. Sworn in Nov. 2. ABC kept one seat.</p></div>
+      <div><p class="label">Federal</p><p class="who">Budget 2026</p><p class="sub">Tabled Nov. 5. Mortgage insurance changes, a narrower foreign-buyer ban and more money for Build Canada Homes. The foreign-buyer ban extension became law on Dec. 16; most other items still need legislation or regulations.</p></div>
+    </div>
+    <div class="legend" aria-label="Status key">
+      <span><span class="chip held">In force</span> law today</span>
+      <span><span class="chip ann">Announced</span> formally tabled, not yet in effect</span>
+      <span><span class="chip sig">Signalled</span> stated by the government, no bill yet</span>
+      <span><span class="chip prop">Proposed</span> platform item or council motion</span>
+    </div>
+
+    <div class="pol">
+      <h3 class="grp">Province of B.C.</h3>
+      <div class="pi">
+        <div class="what"><span><span class="chip held">In force</span></span><b>Every NDP housing law still applies.</b><p class="sub">Multiplex zoning (Bill 44), transit-area density (Bill 47), municipal housing targets, short-term rental limits, the speculation and vacancy tax (1% for Canadians, 3% for foreign owners in 2026), the 20% foreign buyer tax, the home-flipping tax and the property transfer tax all stay until the legislature changes them.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Everyone buying, selling or building.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Nothing in a deal signed this month changes because of the election. Be wary of anyone pricing in changes that haven't happened.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip held">Settled</span></span><b>The NDP's unsold-condo tax and higher speculation tax won't happen.</b><p class="sub">Both were NDP campaign promises. The new government opposed them.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Developers holding completed, unsold condos, and condo buyers.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Removes a push toward faster developer discounting. The condo glut clears more slowly, which keeps pressure on resale condos for longer, but more gently.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip sig">Signalled · likely</span></span><b>Scrap provincial housing targets for cities.</b><p class="sub">Doerkson committed to this publicly after the election. No bill yet.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Municipalities, and the builders who relied on targets to speed approvals.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Little effect in the City of Vancouver, which beat its target. More effect in slower-approving suburbs. Small for prices.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip sig">Signalled · likely amended</span></span><b>Change or repeal Bill 44, the multiplex law.</b><p class="sub">"I think we will look at repealing it," Doerkson said on Oct. 30. His Nov. 24 mandate letter tells the housing minister to give cities back control over where new housing goes and what form it takes, without naming Bill 44. A bill is expected when the legislature sits in spring 2027, but the minimum number of units each lot must allow sits in a regulation that cabinet can change at any time. Some suburbs are already acting: Port Coquitlam paused new applications that rely on Bill 44 on Nov. 24. On Dec. 8 Burnaby council voted 7-2 against its own permit freeze, citing the risk of lawsuits, and instead asked cabinet unanimously to repeal or loosen those minimums now.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Owners of standard single-family lots, small multiplex builders, and buyers of new multiplex units.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Inside the City of Vancouver, the city's own multiplex bylaw stays unless council changes it, and this council is unlikely to. In suburbs that resisted, some lots could lose redevelopment value at the margin. Port Coquitlam's pause and Burnaby's request to cabinet show the change could come before any bill passes.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip sig">Signalled · mandate letter</span></span><b>Overhaul the energy Step Code, limit city building rules that go beyond the provincial code, and review municipal bans on gas in new homes.</b><p class="sub">In the housing minister's Nov. 24 mandate letter. No bill or timeline yet.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Builders and new-home buyers.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Modest cost relief for builders over time, possibly higher energy bills for occupants. Vancouver writes its own building bylaw, and on Nov. 18 council voted, with no one opposed, to keep it rather than move to the provincial code, so the city and province are heading for a clash.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip sig">Signalled · mandate letter</span></span><b>Cut unnecessary construction charges and shorten approvals.</b><p class="sub">In the housing minister's Nov. 24 mandate letter. Still no dollar figures, charges named or dates.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Developers, and indirectly presale buyers.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Helpful at the margin for project viability. The size is unknown, and cities depend on those charges, so expect a fight.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip prop">Proposed · platform</span></span><b>Raise the basic personal income-tax amount to $32,000 from the 2027 tax year.</b><p class="sub">About $1,000 a year less provincial tax per person who owes at least that much.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Every taxpayer.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>A small help to household cash flow. No direct effect on mortgage qualification, which uses gross income.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip sig">Signalled · likely stays</span></span><b>Keep the speculation and vacancy tax and the foreign buyer tax.</b><p class="sub">Doerkson said both would stay at the Oct. 14 leaders' debate.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Owners of vacant homes and foreign buyers.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>No change expected. The foreign buyer tax also blunts Ottawa's planned new-home exemption (below).</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip prop">Unclear</span></span><b>Short-term rental rules.</b><p class="sub">Not in the platform. The party had earlier pledged to repeal them.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Condo investors and resort-market owners.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Loosening would revive some investor interest in condos but pull units out of long-term rental. Not our base case.</p></div>
+      </div>
+
+      <h3 class="grp">Federal</h3>
+      <div class="pi">
+        <div class="what"><span><span class="chip ann">Announced · Feb. 1, 2027</span></span><b>Insured financing for new 3- to 50-unit buildings.</b><p class="sub">New triplexes and fourplexes can get insured financing of up to 90% of value, with no price cap and no owner-occupancy requirement, from any mortgage insurer.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Small builders and investors building multiplexes.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Better multiplex economics just as Victoria may weaken Bill 44. Mixed signals for the same product.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip ann">Announced</span></span><b>Optional mortgage insurance for buyers with 20% down rises from a $1 million to a $1.5 million price cap.</b><p class="sub">High-ratio rules for smaller down payments are unchanged.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Buyers in the $1 million to $1.5 million range: townhomes, East Side and suburban detached, larger condos.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Access to insured, usually lower, rates. Modest support for the middle of the market, which is already its most balanced part.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip held">In force · law since Dec. 16</span></span><b>Foreign-buyer ban extended to Jan. 1, 2029 for existing homes.</b><p class="sub">Bill C-42 passed the House of Commons on Nov. 20 and the Senate on Dec. 8, and received royal assent on Dec. 16. The ban had been due to end on Jan. 1, 2027. The promised exemption for new homes is not in the law: Ottawa plans to add it later by regulation, and details such as whether finished, unsold condos qualify are not yet set.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Foreign buyers of existing homes, and developers with unsold new condos once the new-home exemption is set.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Smaller here than the headlines suggest. B.C.'s 20% foreign buyer tax still applies across Metro Vancouver, and foreign buyers were about 1% of B.C. sales this year.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip prop">Proposed · industry ask</span></span><b>A CMHC guarantee for condo construction loans.</b><p class="sub">The big five banks and major developers are asking Ottawa to partially guarantee construction loans on condo projects short of their presale targets, with developers paying a premium. Not government policy.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Developers, presale buyers and, if adopted, taxpayers.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>If it happened, some concrete towers would restart and the 2029–2030 supply gap would narrow. Ottawa has not responded. Not in our base case for the next two years.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip ann">Announced</span></span><b>Another $13 billion for Build Canada Homes, for $45 billion in total.</b><p class="sub">Aimed at non-market and below-market housing.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Renters and non-profit builders.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Long-horizon supply. Little effect on resale prices in the next two years.</p></div>
+      </div>
+
+      <h3 class="grp">City of Vancouver</h3>
+      <div class="pi">
+        <div class="what"><span><span class="chip prop">Proposed · staff report early 2027</span></span><b>Triple the Empty Homes Tax to 9% over four years and add a 1% tax on unsold new homes.</b><p class="sub">On Dec. 2, council sent the motion to city staff rather than adopting it. Staff will report back in the first quarter of 2027. Unsold new homes are exempt today. The city's vacant-homes rate was 0.46% in 2025, down from 1.18% in 2017.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Owners of vacant homes, and developers holding completed, unsold condos.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Nothing changes before spring. The Greens, who hold the swing votes, wanted staff analysis first, so a smaller change than 9% looks more likely than the full motion. If a tax on unsold units does pass, developers would have more reason to cut prices or rent units out, adding pressure on condo resale values in the city.</p></div>
+      </div>
+      <div class="pi">
+        <div class="what"><span><span class="chip prop">Proposed · report due March 2027</span></span><b>A universal tenant rights bylaw, including vacancy control.</b><p class="sub">Also a right to return after redevelopment, developer-funded temporary housing and a public registry of buyout offers. The motion asks for a report and a draft, not new rules yet. On Dec. 2 council also asked staff for a plan to reopen the city's Renters' Office, due in 2027.</p></div>
+        <div class="cell"><span class="label">Who it touches</span><p>Landlords, investor-condo owners and rental developers.</p></div>
+        <div class="cell"><span class="label">Our read</span><p>Vacancy control would stop rents resetting between tenants, which lowers what an investor will pay. Tenancy law is mostly provincial, so how far the city can go is unclear.</p></div>
+      </div>
+    </div>
+
+    <p class="label" style="margin-bottom:14px">Who it touches, on balance (our read)</p>
+    <div class="who-grid">
+      <div><p class="label">Detached owners</p><p class="net mx">Neutral</p><p>Inside the City of Vancouver, little changes. Outside it, a weaker Bill 44 could trim lot value where redevelopment was part of the price.</p></div>
+      <div><p class="label">Condo owners and investors</p><p class="net dn">Slightly negative</p><p>No provincial unsold-condo tax helps. A city unsold-unit tax and possible vacancy control would hurt. Still rate-driven above all.</p></div>
+      <div><p class="label">Buyers</p><p class="net up">Modestly positive</p><p>The $1.5 million insured cap and a provincial tax cut help at the edges. Choice and time remain on your side.</p></div>
+      <div><p class="label">Builders</p><p class="net mx">Mixed</p><p>Lower charges, faster approvals and multiplex insurance help. Bill 44 uncertainty and a more tenant-focused city cut the other way.</p></div>
+      <div><p class="label">Landlords</p><p class="net mx">Mixed</p><p>Rents are near a bottom, not yet rising. A 2.2% cap for 2027 and a possible city tenant bylaw limit the upside.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">Status as of Dec. 22, 2026. Platform items and motions can change or stall. We will update this section as bills are tabled and council votes are taken.</p>
+  </div>
+</section>
+
+<section class="view">
+  <div class="wrap">
+    <div class="tag"><p class="eyebrow">Coulombe View</p><p class="num">05</p></div>
+    <div class="body">
+      <blockquote>Elections change the conversation faster than they change the math. For the next year, the Bank of Canada and the job market will move Vancouver prices more than Victoria or City Hall will.</blockquote>
+      <p>Most of what changed in October is direction, not law. The policies that will matter most to a specific property are the ones that change who its next buyer is, or what that buyer can borrow. For a detached lot in the suburbs, that's Bill 44. For a city condo, it's the stress test and any tax on unsold new units competing with it. Everything else is worth watching, not pricing in.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scenarios">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Scenarios · next 24 to 36 months</p><h2>Most likely: a slow grind, then a floor</h2><p class="lede">No forecast deserves certainty. Scenarios show what would need to happen for each path. Reviewed for December 2026 with November data; the odds are unchanged.</p></div>
+    <div class="prob" role="img" aria-label="Probabilities: bear 35%, base 50%, bull 15%">
+      <div style="width:35%;background:var(--red-deep);color:var(--paper)"><b>35%</b><span>Bear</span></div>
+      <div style="width:50%;background:var(--ink);color:var(--paper)"><b>50%</b><span>Base</span></div>
+      <div style="width:15%;background:var(--bar-2);color:var(--ink)"><b>15%</b><span>Bull</span></div>
+    </div>
+    <div class="tablewrap" style="margin-top:28px">
+      <div class="range" style="min-width:560px" role="img" aria-label="Composite benchmark ranges by late 2028 to 2029: bear 865 to 950 thousand, base 970 thousand to 1.02 million, bull 1.09 to 1.14 million; today 1,055,300">
+        <div class="mk" style="left:58.66%"></div><span class="ml" style="left:58.66%">Today $1.055M</span>
+        <div class="mk" style="left:38.1%;border-left-color:var(--muted)"></div><span class="ml" style="left:38.1%;color:var(--muted);top:18px">Weighted ~$983K</span>
+        <div class="bd" style="left:4.29%;width:24.29%;top:62px;background:var(--red-deep)"></div><span class="bl" style="left:16.4%;top:88px">$865K–$950K</span>
+        <div class="bd" style="left:34.57%;width:15.14%;top:62px;background:var(--ink)"></div><span class="bl" style="left:42.1%;top:88px">$970K–$1.02M</span>
+        <div class="bd" style="left:67.71%;width:15.14%;top:62px;background:var(--bar-2)"></div><span class="bl" style="left:75.3%;top:88px">$1.09M–$1.14M</span>
+        <div class="ax"></div>
+        <div class="tk" style="left:0"></div><span class="tl" style="left:0;transform:none">$850K</span>
+        <div class="tk" style="left:42.86%"></div><span class="tl" style="left:42.86%">$1.0M</span>
+        <div class="tk" style="left:71.43%"></div><span class="tl" style="left:71.43%">$1.1M</span>
+        <div class="tk" style="left:100%"></div><span class="tl" style="left:100%;transform:translateX(-100%)">$1.2M</span>
+      </div>
+    </div>
+    <p class="note">Composite benchmark by late 2028 to 2029, measured from November 2026. Probability-weighted, that is about 7% below today in dollars and roughly 13% lower after inflation.</p>
+    <div class="grid g3" style="margin-top:clamp(36px,5vw,56px)">
+      <div class="scard bear"><span><span class="chip miss">Bear · 35%</span></span><h3>Rate shock meets weak jobs</h3><p class="sub">Composite down another 10% to 18%. Condos fall 15% to 25%; detached and townhomes 8% to 15%. A deeper, longer correction led by condos, not a crash.</p><ul><li>Several hikes, toward 3% or higher</li><li>5-year fixed above 5.5%</li><li>Vancouver unemployment above 7.5%</li><li>Low appraisals, unsold condos, rising forced sales and a city tax on unsold units push prices lower</li></ul></div>
+      <div class="scard"><span><span class="chip held">Base · 50%</span></span><h3>Slow grind, then a floor</h3><p class="sub">Composite drifts down 3% to 8% over 12 to 18 months, then flattens. After inflation, values fall 10% to 15% over three years.</p><ul><li>Townhomes steady first: family demand, almost no new supply</li><li>Detached follows: land and equity limit the downside</li><li>Condos lag longest, settling as unsold inventory clears through 2027</li><li>Policy changes arrive slowly and mostly offset each other</li></ul></div>
+      <div class="scard bull"><span><span class="chip">Bull · 15%</span></span><h3>The supply gap arrives early</h3><p class="sub">Composite recovers 3% to 8%, led by townhomes and detached. Even then, affordability caps how far condos can run.</p><ul><li>Oil shock fades; inflation back below 3%</li><li>The Bank reverses and cuts</li><li>5-year fixed below 4.5%</li><li>Rents keep rising and buyers start pricing the 2029–2030 shortage</li></ul></div>
+    </div>
+    <div class="callout" style="margin-top:clamp(36px,5vw,56px)"><p><b>Why we didn't move the odds:</b> November gave both sides something again. A stronger-than-expected economy, faster growth in B.C. and easing fuel prices lean bullish. A second rate hike, a lower share of listings selling and only one in ten detached listings finding a buyer lean bearish. The policy changes still mostly cancel out. Late 2027 to 2028 remains the most realistic window for a floor. The Dec. 9 hike came without a signal of more: the Bank says next steps depend on the data, so the odds hold for now. A move to 3% would put our bear signpost in play, and we would revisit the bear odds then. Since then, November inflation fell to 2.4%, one of the conditions in our bull case, but one month of cheaper gasoline is not yet a trend.</p></div>
+  </div>
+</section>
+
+<section class="alt" id="prices">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">What this could mean for prices</p><h2>A range per property type, not a number</h2><p class="lede">A forecast that says prices will fall exactly 12% sounds precise but ages badly. These bands are real, meaning after inflation, in today's dollars, and describe where long-run fundamentals would likely put prices. With inflation near 2.5%, a 12% real decline over five years looks like flat prices on paper.</p></div>
+    <div class="bands">
+      <div class="scale"><span></span><div><span style="left:6.25%">−30%</span><span style="left:37.5%">−20%</span><span style="left:68.75%">−10%</span><span style="left:100%">0</span></div></div>
+      <div class="seg">
+        <p><b>Detached</b> <span class="sub">· $1,767,800 today · real support, still above fundamentals</span></p>
+        <div class="row"><span class="lab">2 years</span><div class="t"><i style="left:56.25%;width:25%;background:var(--ink-2);color:var(--paper)">$1.52M–$1.66M</i></div></div>
+        <div class="row"><span class="lab">5 years</span><div class="t"><i style="left:31.25%;width:31.25%;background:var(--ink);color:var(--paper)">$1.38M–$1.56M</i></div></div>
+      </div>
+      <div class="seg">
+        <p><b>Townhomes</b> <span class="sub">· $986,000 today · the middle path</span></p>
+        <div class="row"><span class="lab">2 years</span><div class="t"><i style="left:62.5%;width:21.88%;background:var(--ink-2);color:var(--paper)">$868K–$937K</i></div></div>
+        <div class="row"><span class="lab">5 years</span><div class="t"><i style="left:43.75%;width:25%;background:var(--ink);color:var(--paper)">$809K–$887K</i></div></div>
+      </div>
+      <div class="seg">
+        <p><b>Investor condos</b> <span class="sub">· $663,600 today · most exposed, furthest to go</span></p>
+        <div class="row"><span class="lab">2 years</span><div class="t"><i style="left:43.75%;width:25%;background:var(--red-light);color:var(--ink)">$544K–$597K</i></div></div>
+        <div class="row"><span class="lab">5 years</span><div class="t"><i style="left:6.25%;width:31.25%;background:var(--red);color:var(--paper)">$465K–$531K</i></div></div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:clamp(36px,5vw,56px)">
+      <p class="sub"><b style="color:var(--ink)">Detached:</b> −6% to −14% over two years, −12% to −22% over five, roughly back to 2016–2017 pricing after inflation. Outside the city, any loss of multiplex rights would push lots toward the lower end.</p>
+      <p class="sub"><b style="color:var(--ink)">Townhomes:</b> −5% to −12%, then −10% to −18%, roughly 2017–2018 pricing. Best placed when the new-supply gap arrives, since almost none are being built for sale.</p>
+      <p class="sub"><b style="color:var(--ink)">Condos:</b> −10% to −18%, then −20% to −30%, roughly mid-2010s pricing. Smaller units in older buildings have the least support. TD Economics sees a bottom around mid-2027, about 15% below the 2023 peak.</p>
+    </div>
+    <p class="note" style="margin-top:20px">Ranges are measured from November 2026 benchmarks. Dollar figures moved down slightly from our last update because prices fell in the month; the percentage ranges are unchanged.</p>
+  </div>
+</section>
+
+<section id="signposts">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Signposts to watch</p><h2>What would tip it toward bear or bull</h2></div>
+    <div class="tablewrap">
+      <table class="sig">
+        <thead><tr><th>Indicator</th><th>Today</th><th>Points to bear</th><th>Points to bull</th></tr></thead>
+        <tbody>
+          <tr><td>Bank of Canada rate</td><td>2.75% since Dec. 9; one hike from the bear line</td><td>3.0%+ by mid-2027</td><td>Back below 2.25%</td></tr>
+          <tr><td>Big-bank 5-year fixed</td><td>~5.2% (RBC 5.19%), up slightly</td><td>Above 5.5%</td><td>Below 4.5%</td></tr>
+          <tr><td>Share of listings selling</td><td>12.4%, down from 13.4%; detached already 9.9%</td><td>Below 10% for three months</td><td>Above 15%</td></tr>
+          <tr><td>Listings vs. 10-year average</td><td>+25.4%</td><td>Above +30%</td><td>Back to normal</td></tr>
+          <tr><td>Vancouver unemployment</td><td>6.7% (November); B.C. 5.9%</td><td>Above 7.5%</td><td>Below 6%</td></tr>
+          <tr><td>Canada–U.S. trade</td><td>Talks resuming; 50% tariffs on about US$20B of goods; auto-tariff threat for Jan. 1</td><td>New tariffs on B.C. lumber, steel or aluminum</td><td>A deal that lifts the August tariffs</td></tr>
+          <tr><td>Asking rents, year over year</td><td>−0.3% for apartments and condos (Nov.), after +0.6% in October</td><td>Back to −5% or worse</td><td>Rising again</td></tr>
+          <tr><td>Mortgage stress (B.C. delinquencies, court-ordered sales)</td><td>Rising; multi-year highs</td><td>Still climbing after 2027</td><td>Peaking in 2027 as expected</td></tr>
+          <tr><td>Completed, unsold new condos</td><td>4,376 (May)</td><td>Above 5,000</td><td>Below 3,000</td></tr>
+          <tr><td>City tax on unsold new homes</td><td>Sent to city staff Dec. 2; report early 2027</td><td>Passes in 2027</td><td>Fails or is shelved</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:16px">Next data points: December board statistics in early January, December jobs on Jan. 8, December inflation on Jan. 18, and the Bank of Canada on Jan. 27 with its new Monetary Policy Report.</p>
+  </div>
+</section>
+
+<section class="view">
+  <div class="wrap">
+    <div class="tag"><p class="eyebrow">Coulombe View</p><p class="num">06</p></div>
+    <div class="body">
+      <blockquote>Vancouver threw a twenty-year party. We are probably about halfway through the hangover.</blockquote>
+      <p>For roughly two decades the region ran on ultra-low rates, fast population growth and buyers willing to pay today for gains they expected tomorrow. None of those three is helping now, and a change of government doesn't bring them back. The first half of the hangover was the obvious part: prices off their 2022 peak, presales gone, investors out. The second half tends to be quieter and slower. Forced sales are still rising, real prices keep slipping, and the floor most likely arrives late 2027 to 2028. "Halfway" is our read, not a forecast. Rough is not the same as broken, but patience, not hope, gets a market to its floor, and the buyers who are ready when it does tend to do very well.</p>
+    </div>
+  </div>
+</section>
+
+<section id="you">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">What this means for you</p><h2>A long, uneven adjustment. What you own matters more than usual.</h2><p class="lede">Homes bought to live in, with equity behind them, are holding up best. Homes bought for rental income at maximum leverage are under the most pressure.</p></div>
+    <div class="grid g4">
+      <div class="topline"><p class="label">If you own</p><p class="sub">Know your segment and who your next buyer is. For a condo, that's a first-time buyer limited by the stress test, not an investor. For a detached lot outside the city, keep an eye on Bill 44.</p></div>
+      <div class="topline r"><p class="label">If you're selling</p><p class="sub">Price to today's buyers, not last year's comparables, and not to policy changes that haven't happened. When prices slip half a percent a month, waiting has a cost.</p></div>
+      <div class="topline"><p class="label">If you're buying</p><p class="sub">The market doesn't need to crash for better entry points to appear. Selectivity and time are on your side, especially in condos and detached homes. If you're financing, get a rate hold in place: variable rates rose with the Dec. 9 hike, and fixed rates follow bond yields. In the $1 million to $1.5 million range, watch for the new insured-mortgage cap.</p></div>
+      <div class="topline"><p class="label">If you're watching</p><p class="sub">Vancouver is structurally expensive, still adjusting and very different by property type. One headline, or one election, won't capture it. We update this report at least every two weeks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="ask">
+  <div class="wrap">
+    <div class="stack-y" style="gap:20px">
+      <h2 style="font-weight:300;font-size:clamp(2rem,4.2vw,3.6rem);max-width:18ch">Want to know where your home sits in this?</h2>
+      <p class="lede">Bring an address or a question. We'll look at your segment, your likely next buyer and your timing together.</p>
+    </div>
+    <div style="border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:6px">
+      <p><b>Eric Coulombe · Real Estate Advisor</b></p>
+      <p class="sub">Engel &amp; Völkers Vancouver</p>
+      <p class="sub"><a href="mailto:eric@ericcoulombe.com">eric@ericcoulombe.com</a></p>
+      <p class="sub"><a href="tel:16047648620">604-764-8620</a></p>
+      <p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn solid" href="#contact">Ask about your home →</a><a class="btn" href="market-insight.html">All market insight</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="appendix">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Appendix</p><h2>Method, limits and sources</h2></div>
+    <details>
+      <summary>Method and limits</summary>
+      <div class="in">
+        <p class="sub"><b>Prices</b> are Greater Vancouver Realtors MLS® Home Price Index benchmarks for the Metro Vancouver board area, November 2026, unless noted. A benchmark is the board's estimate of a typical home in each category, adjusted for the mix sold.</p>
+        <p class="sub"><b>Scenarios and probabilities</b> are Eric Coulombe's judgment. They combine the four valuation anchors with current rate, jobs, population, supply and policy information. They are not statistical predictions.</p>
+        <p class="sub"><b>Policy status</b> reflects public statements, platforms, budget documents and council agendas as of Dec. 22, 2026. "Signalled" and "Proposed" items may change or never happen. Our reads on effects are opinion.</p>
+        <p class="sub"><b>Real</b> means adjusted for inflation. "Today's dollars" converts a real change to a price at today's level.</p>
+        <p class="sub"><b>Illustrations</b> (the condo investor math and buying power) use stated assumptions and will differ for any specific property or household. Buying power assumes a 39% gross debt service limit and about $450 a month for property tax and heat. The big-bank five-year fixed rate (5.19%) is RBC's published rate on Dec. 21, 2026, for a 20%-down purchase with a 25-year amortization.</p>
+        <p class="sub">This report is general market commentary, not personal financial, legal or tax advice.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <div class="in">
+        <ol class="srclist">
+          <li>Greater Vancouver Realtors, November 2026 MLS® Housing Market Report and statistics package (released Dec. 2, 2026). https://members.gvrealtors.ca/news/GVR-Stats-Package-November-2026.pdf</li>
+          <li>Greater Vancouver Realtors, October 2026 MLS® Housing Market Report (released Nov. 3, 2026), for month-over-month comparisons.</li>
+          <li>rennie advance, December 2026 (2026 on track as the slowest year for sales in data back to 2005). https://rennie.com/intelligence</li>
+          <li>BCREA Nowcast, Nov. 30, 2026 (B.C. real GDP estimates for September and October). https://www.bcrea.bc.ca/infogram-nowcast/</li>
+          <li>Wealth Professional / The Canadian Press: markets put about 84% odds on a Dec. 9 hike after Q3 GDP (Dec. 1, 2026). https://www.wealthprofessional.ca/news/industry-news/canadas-22-gdp-growth-splits-economists-on-a-december-rate-hike/394137</li>
+          <li>Morningstar: Strong Q3 GDP seen sealing December Bank of Canada rate hike (Dec. 1, 2026). https://global.morningstar.com/en-ca/economy/strong-q3-gdp-seen-sealing-december-bank-canada-rate-hike</li>
+          <li>WOWA: 5-year fixed rates and the 5-year Government of Canada bond yield (3.39%), Dec. 21, 2026. https://wowa.ca/best-mortgage-rates/5-year/fixed</li>
+          <li>nesto: 5-year bond yield path in 2026 (Nov. 18 close below the Sept. 28 peak). https://www.nesto.ca/mortgage-basics/mortgage-rates-forecast-canada/</li>
+          <li>Ratehub: lowest 5-year fixed and variable rates, Dec. 1, 2026. https://www.ratehub.ca/best-mortgage-rates/5-year/fixed</li>
+          <li>Statistics Canada, Labour Force Survey, November 2026 (Dec. 4, 2026). https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm</li>
+          <li>WorkBC Labour Market Monthly Update and B.C. Labour Force Survey highlights (B.C. unemployment through 2026). https://www.workbc.ca/labour-market-information</li>
+          <li>Financial Post, FP Economy (Nov. 30, 2026): Oxford Economics on tariffs, fuel prices and slower growth into early 2027.</li>
+          <li>CTV News: Carney expects all Section 338 tariffs to be lifted in any U.S. trade deal (Dec. 1, 2026). https://ctvnews.ca/politics/article/pm-carney-expects-all-section-338-tariffs-to-be-lifted-in-any-us-trade-deal</li>
+          <li>Reuters via CTV: Canada taking Trump's threat of new tariffs seriously, negotiator says (Dec. 2, 2026). https://www.ctvnews.ca/world/trumps-tariffs/article/canada-taking-trumps-threat-of-new-tariffs-seriously-negotiator-says/</li>
+          <li>TD Economics: Beyond the Barrel (oil and fuel prices, 2026). https://economics.td.com/beyond-the-barrel</li>
+          <li>MLA Canada Newswire, Nov. 27, 2026: November month-to-date GVR sales and listings, City of Vancouver housing completions, Empty Homes Tax proposal, market rates.</li>
+          <li>BCREA, Canadian Inflation (October 2026), Nov. 16, 2026.</li>
+          <li>Canadian Mortgage Professional: October CPI and economists' split on the Dec. 9 decision. https://www.mpamag.com/ca/mortgage-industry/industry-trends/october-inflation-steady-complicating-bocs-december-call/597526</li>
+          <li>Bank of Canada, interest rate announcement, Oct. 28, 2026, and 2026 schedule. https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/</li>
+          <li>CREA, Vancouver employment trends (LFS data, October 2026). https://stats.crea.ca/board/vanc-employment-trends/</li>
+          <li>Castanet: B.C. adds 12,300 jobs in October. https://www.castanet.net/news/Kelowna/637001/B-C-adds-12K-jobs-in-October-full-time-work-declines</li>
+          <li>Rentals.ca and Urbanation October report, via Daily Hive. https://dailyhive.com/vancouver/vancouver-rent-more-expensive-2026</li>
+          <li>liv.rent, November 2026 Metro Vancouver rent report (2027 allowable rent increase). https://liv.rent/blog/rent-reports/november-2026-metro-vancouver-rent-report/</li>
+          <li>Rennie Fall 2026 report on unsold new condos, via Daily Hive. https://dailyhive.com/vancouver/metro-vancouver-new-condos-unsold-fall-2026</li>
+          <li>CBC: Premier Lorne Doerkson sworn in alongside first B.C. Conservative cabinet (Nov. 20, 2026). https://www.cbc.ca/news/canada/british-columbia/premier-cabinet-sworn-in-conservative-9.7429384</li>
+          <li>CP24: Industry group urges caution as new B.C. government vows to scrap housing targets (Oct. 30, 2026). https://www.cp24.com/news/canada/2026/10/30/industry-group-urges-caution-as-new-bc-government-vows-to-scrap-housing-targets/</li>
+          <li>The Mortgage Professionals: What B.C.'s new government could mean for housing (Nov. 12, 2026). https://themortgageprofessionals.ca/what-bcs-new-government-could-mean-for-housing/</li>
+          <li>Vanplex: B.C. Conservatives win, what changes for multiplex builders (platform page references). https://www.vanplex.ca/blog/bc-conservatives-win-multiplex-builders-2026/</li>
+          <li>Rob Shaw: Rolling back NDP housing reforms won't be easy for B.C. Conservatives (Nov. 4, 2026). https://www.vancouverisawesome.com/economy-law-politics/rob-shaw-rolling-back-ndp-housing-reforms-wont-be-easy-for-bc-conservatives-12978091</li>
+          <li>City of Vancouver, official 2026 election results. https://vancouver.ca/news-calendar/official-2026-vancouver-election-results-oct-2026.aspx</li>
+          <li>Daily Hive: Vancouver City Council's first 11 motions (Nov. 18, 2026 meeting). https://dailyhive.com/vancouver/vancouver-city-council-new-first-motions-november-2026</li>
+          <li>Fasken: Budget 2026 foreign buyers ban extended to 2029 with exemption for new homes. https://www.fasken.com/en/knowledge/2026/11/budget-2026-foreign-buyers-ban-extended-to-2029-with-a-proposed-exemption-for-new-homes</li>
+          <li>Mortgage Sandbox: foreign buyer ban proposal status and B.C. foreign-buyer share. https://www.mortgagesandbox.com/news/foreign-buyer-ban-ottawa-proposes-extension-to-2029-new-homes-exempt-20261116</li>
+          <li>nesto: Budget 2026 housing measures (missing-middle insurance start date). https://www.nesto.ca/industry-news/federal-budget/</li>
+          <li>TRREB summary of Budget 2026 housing measures (insured multiplex financing, $1.5M optional insurance cap). https://trreb.ca/?p=9798</li>
+          <li>Steve Saretsky: "Rental Bottoms?" (Nov. 16, 2026) and "The Death of the Pre-Sale" (Nov. 30, 2026), citing BMO, Equifax and CMHC. https://stevesaretsky.substack.com/p/the-death-of-the-pre-sale</li>
+          <li>CMHC, Fall 2026 Housing Supply Report (Vancouver condominium construction and future ownership supply). https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/housing-market/housing-supply-report</li>
+          <li>Equifax Canada, Q1 2026 Market Pulse (B.C. mortgage delinquencies). https://www.equifax.ca/about-equifax/newsroom/-/intlpress/the-resilient-north-equifax-canada-data-shows-consumers-leaning-on-financial-discipline-to-offset-macroeconomic-conditions</li>
+          <li>Money.ca: court-ordered home sales at a 10-year high in Metro Vancouver and the Fraser Valley. https://money.ca/mortgages/homebuying/court-ordered-home-sales-bc-ontario-mortgage-delinquencies</li>
+          <li>Money.ca: banks and developers (National Housing and Investment Initiative) pitch a federal backstop for condo construction. https://money.ca/real-estate/condo-builders-banks-federal-loan-program-cmhc</li>
+          <li>Demographia International Housing Affordability, 2026 edition. http://demographia.com/dhi.pdf</li>
+          <li>UBS Global Real Estate Bubble Index 2026. https://www.ubs.com/global/en/media/display-page-ndp/en-20260922-grebi26.html</li>
+          <li>CMHC, 2025 Rental Market Report, and unabsorbed condo data, May 2026. https://www.castanetkamloops.net/news/Metro-Vancouver/620414/Unabsorbed-condos-at-record-levels-in-Metro-Vancouver-CMHC</li>
+          <li>Vancouver Real Estate Podcast, presales with Wesgroup's Beau Jarvis. https://www.vancouverrealestatepodcast.com/podcast/vrep-530-from-4000-metro-vancouver-presales-a-quarter-to-62/</li>
+          <li>Altus Group, 2026 Cost Guide insights. https://www.altusgroup.com/insights/caution-in-2026-optimistic-for-2027-cost-guide-insights/</li>
+          <li>EstateBlock, condo market data (TD forecast, investor share, appraisals). https://www.estateblock.com/blog/vancouver-condo-market/</li>
+          <li>BC Stats, quarterly population highlights. https://www2.gov.bc.ca/assets/gov/data/statistics/people-population-community/population/quarterly_population_highlights.pdf</li>
+          <li>Statistics Canada, The Daily: Gross domestic product, income and expenditure, third quarter 2026 (Nov. 30, 2026). https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm</li>
+          <li>Canadian Mortgage Professional: Canada's Q3 GDP beats forecasts, lifting December rate hike odds (Nov. 30, 2026). https://www.mpamag.com/ca/mortgage-industry/industry-trends/canadas-q3-gdp-beats-forecasts-lifting-december-rate-hike-odds/599282</li>
+          <li>Province of B.C., mandate letter to the Minister of Local Government, Housing, Sport and Culture (Nov. 24, 2026). https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-letter/mandate_letter_cathie_ounsted.pdf</li>          <li>Vanplex: Port Coquitlam multiplex pause, and where Burnaby, Delta and Vancouver stand (Nov. 26, 2026). https://www.vanplex.ca/blog/port-coquitlam-multiplex-pause-lot-value-2026/</li>
+          <li>Bank of Canada, interest rate announcement, Dec. 9, 2026 (text via BNN Bloomberg). https://www.bnnbloomberg.ca/business/economics/2026/12/09/text-of-the-bank-of-canadas-latest-policy-interest-rate-decision/</li>
+          <li>The Canadian Press via BNN Bloomberg: Bank of Canada raises key interest rate for second time in a row (Dec. 9, 2026). https://www.bnnbloomberg.ca/business/economics/2026/12/09/bank-of-canada-raises-key-interest-rate-for-second-time-in-a-row/</li>
+          <li>Canadian Mortgage Trends: Bank of Canada raises policy rate to 2.75% (Dec. 9, 2026; prime expected at 4.95%). https://www.canadianmortgagetrends.com/newsdesk/2026/12/09/bank-of-canada-raises-policy-rate-to-2-75/</li>
+          <li>BCREA, Economics Now: Bank of Canada interest rate announcement (Dec. 9, 2026).</li>
+          <li>Canadian Mortgage Professional: RBC economists on the December hike and 2027 (Dec. 7, 2026). https://www.mpamag.com/ca/mortgage-industry/industry-trends/bank-of-canada-rate-hike-expected-as-inflation-fears-persist/600160</li>
+          <li>The Canadian Press via CKOM: November unemployment rates by city (Dec. 4, 2026). https://www.ckom.com/2026/12/04/heres-a-quick-glance-at-unemployment-rates-for-november-by-canadian-city-3/</li>
+          <li>Rentals.ca and Urbanation, December 2026 National Rent Report (November data, Dec. 7, 2026). https://rentals.ca/national-rent-report</li>
+          <li>CMHC, 2026 Rental Market Report (Vancouver vacancy, rents and new supply). https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres</li>
+          <li>The Tyee: Vancouver's council gets going on renter promises (Dec. 3, 2026). https://thetyee.ca/News/2026/12/03/Vancouver-Council-Votes-Staff-Work-Renter-Promises/</li>
+          <li>Vanplex: Multiplex rules in December 2026, Ottawa, Victoria and Vancouver (Dec. 5, 2026). https://www.vanplex.ca/blog/multiplex-rules-ottawa-victoria-vancouver-december-2026/</li>
+          <li>Statistics Canada, The Daily: Consumer Price Index, November 2026 (Dec. 14, 2026), with provincial and core-measure tables. https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm</li>
+          <li>The Canadian Press via BNN Bloomberg: Inflation falls sharply to 2.4% in November thanks to lower gas prices (Dec. 14, 2026; 2.6% expected). https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/</li>
+          <li>FXStreet: TD Securities sees the Bank of Canada unchanged at 2.75% through 2028 (Dec. 14, 2026). https://www.fxstreet.com/news/canadian-dollar-boc-seen-unchanged-at-275-through-2028-td-securities-202612141116</li>
+          <li>Canadian Mortgage Trends: Big banks raise prime rates to 4.95% (effective Dec. 10, 2026). https://www.canadianmortgagetrends.com/newsdesk/2026/12/09/big-banks-raise-prime-rates-to-4-95/</li>
+          <li>Freshet News: Burnaby council rejects multiplex freeze amid legal threats (Dec. 10, 2026). https://www.freshetnews.ca/burnaby-council-rejects-multiplex-freeze-amid-legal-threats/</li>
+          <li>Freshet News: Burnaby calls on provincial cabinet to change multiplex rules before spring session (Dec. 9, 2026). https://www.freshetnews.ca/burnaby-calls-on-provincial-cabinet-to-change-multiplex-rules-before-spring-session/</li>
+          <li>Goodman Report: Vancouver's rental market is stabilizing, with some important nuance (Dec. 9, 2026; condo rental vacancy 1.5% to 2.9%).</li>
+          <li>Parliament of Canada, LEGISinfo: Bill C-42 (45-1), Grocery and Housing Affordability Act: royal assent Dec. 16, 2026 (S.C. 2026, c. 31). https://www.parl.ca/legisinfo/en/bill/45-1/c-42</li>
+          <li>immigration.ca: Canada passes legislation to extend foreign home buyer ban until 2029 (Dec. 10, 2026; new-home exemption to follow by regulation). https://immigration.ca/canada-passes-legislation-to-extend-foreign-home-buyer-ban-until-2029/</li>
+          <li>N Globe News: Canada's Grocery and Housing Affordability Act becomes law, foreign-buyer ban extended to 2029 (Dec. 16, 2026, citing the Department of Finance). https://nglobenews.com/en/article/canada-bill-c42-grocery-housing-affordability-royal-assent-2026-12-16</li>
+          <li>bips.ca: Government of Canada bond yields, 5-year at 3.27% (Dec. 16, 2026). https://bips.ca/resources/government-of-canada-bond-yields</li>
+          <li>Canadian Mortgage Trends: Home sales stumble, fixed rates edge higher (5-year bond yield 3.40% on Dec. 18; RBC, Scotiabank and TD rate changes), Dec. 20, 2026. https://www.canadianmortgagetrends.com/2026/12/mortgage-digest-home-sales-stumble-fixed-rates-edge-higher/</li>
+          <li>nesto: 5-year bond yield close of 3.26% on Dec. 14, 2026. https://www.nesto.ca/mortgage-basics/mortgage-rates-forecast-canada/</li>
+          <li>Statistics Canada, The Daily: Canada's population estimates, third quarter 2026 (Dec. 16, 2026). https://www150.statcan.gc.ca/n1/daily-quotidien/261216/dq261216a-eng.htm</li>
+          <li>BC Stats, Quarterly Population Highlights, reference date Oct. 1, 2026 (Dec. 18, 2026).</li>
+          <li>RBC Royal Bank, mortgage rates: 5-year fixed special offer 5.19% (25-year amortization or less) and 5.29% (over 25 years), checked Dec. 21 and 22, 2026; confirmed by WOWA's big-bank rate table, Dec. 21, 2026. https://www.rbcroyalbank.com/mortgages/mortgage-rates.html</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+</div>
